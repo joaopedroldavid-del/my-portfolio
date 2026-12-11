@@ -26,6 +26,7 @@ export const MAIN_EXPERIENCE: readonly Organization[] = [
             'Mantenho o ERP legado (Java EE, WildFly, JSF/PrimeFaces, JPA/Hibernate, JAX-RS, Oracle), corrigindo defeitos e entregando melhorias.',
             'Faço manutenção e ajustes em um microsserviço em Go.',
             'Uso desenvolvimento orientado a especificação (OpenSpec) e Claude Code para planejamento, implementação e code review, com aprovação de QA antes de cada merge.',
+            'Construção de um agente de IA de desenvolvimento para os sistemas da empresa, orquestrado pelo OpenBot sobre o Claude Code, com classificação de cada tarefa por risco e distribuição entre subagentes de exploração do código, arquitetura, revisão e testes, seguindo o fluxo OpenSpec e as convenções de Java, Angular e Go.',
           ],
           en: [
             'Build Angular micro-frontends and Spring Boot microservices for Cassol Hub, the new platform that takes over modules from the legacy Java EE ERP, using Native Federation and a shared Oracle database.',
@@ -36,6 +37,7 @@ export const MAIN_EXPERIENCE: readonly Organization[] = [
             'Maintain the legacy ERP (Java EE, WildFly, JSF/PrimeFaces, JPA/Hibernate, JAX-RS, Oracle), fixing defects and shipping improvements.',
             'Maintain and adjust a Go microservice.',
             'Use spec-driven development (OpenSpec) and Claude Code for planning, implementation and code review, with QA approval before each merge.',
+            'Development of an AI development agent for the company’s systems, orchestrated by OpenBot on top of Claude Code, with risk-based classification of each task and delegation to subagents for code exploration, architecture, review and testing, following the OpenSpec workflow and the Java, Angular and Go conventions.',
           ],
         },
         tech: [
