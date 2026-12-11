@@ -99,6 +99,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     items: [
       'LangChain',
       'Claude Code',
+      'OpenBot',
       'Codex',
       'Cursor',
     ],
