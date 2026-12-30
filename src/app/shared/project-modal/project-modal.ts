@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   PLATFORM_ID,
   afterNextRender,
@@ -12,6 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { Project } from '../../core/data/projects';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -37,6 +39,7 @@ const CLOSE_ANIMATION_MS = 320;
  */
 @Component({
   selector: 'app-project-modal',
+  imports: [RouterLink],
   templateUrl: './project-modal.html',
   styleUrl: './project-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,6 +82,7 @@ export class ProjectModal {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.weatherApi.reset());
     if (!this.isBrowser) return;
     // Move o foco para dentro do diálogo assim que ele existe no DOM.
     afterNextRender(() => this.dialog()?.nativeElement.focus());
@@ -106,15 +110,10 @@ export class ProjectModal {
     // (ver o motion-safe em project-modal.scss) — fechar tem que ser
     // imediato, ou o modal ficaria preso por 320ms sem nada visível mudando.
     if (this.prefersReducedMotion()) {
-      this.emitClosed();
+      this.closed.emit();
       return;
     }
-    setTimeout(() => this.emitClosed(), CLOSE_ANIMATION_MS);
-  }
-
-  private emitClosed(): void {
-    this.weatherApi.reset();
-    this.closed.emit();
+    setTimeout(() => this.closed.emit(), CLOSE_ANIMATION_MS);
   }
 
   private prefersReducedMotion(): boolean {
@@ -136,7 +135,7 @@ export class ProjectModal {
     if (!root) return;
 
     const focusable = root.querySelectorAll<HTMLElement>(
-      'button, select, input, [href], [tabindex]:not([tabindex="-1"])',
+      'button:not([disabled]), select, input, [href], [tabindex]:not([tabindex="-1"])',
     );
     if (focusable.length === 0) return;
 
@@ -144,7 +143,7 @@ export class ProjectModal {
     const last = focusable[focusable.length - 1];
     const active = root.ownerDocument.activeElement;
 
-    if (event.shiftKey && active === first) {
+    if (event.shiftKey && (active === first || active === root)) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && active === last) {
