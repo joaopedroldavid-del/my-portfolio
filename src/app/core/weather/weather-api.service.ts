@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { toApiDate } from './weather-date';
@@ -32,6 +33,8 @@ export interface WeatherForecast {
 export class WeatherApiService {
   private readonly http = inject(HttpClient);
 
+  private request: Subscription | null = null;
+
   private readonly _loading = signal(false);
   private readonly _error = signal<WeatherErrorKind | null>(null);
   private readonly _result = signal<WeatherForecast | null>(null);
@@ -41,11 +44,10 @@ export class WeatherApiService {
   readonly result = this._result.asReadonly();
 
   search(location: string, isoDate: string): void {
+    this.reset();
     this._loading.set(true);
-    this._error.set(null);
-    this._result.set(null);
 
-    this.http
+    this.request = this.http
       .post<WeatherForecast>(`${environment.weatherApiBaseUrl}/forecast`, {
         location,
         date: toApiDate(isoDate),
@@ -63,6 +65,9 @@ export class WeatherApiService {
   }
 
   reset(): void {
+    this.request?.unsubscribe();
+    this.request = null;
+    this._loading.set(false);
     this._error.set(null);
     this._result.set(null);
   }
