@@ -1,36 +1,41 @@
-<section class="ab" id="about">
+<section class="ab" id="about" tabindex="-1">
   <div class="ab__grid">
-    <h2 class="ab__heading" appReveal>{{ t().about.heading }}</h2>
+    <app-section-heading
+      appReveal
+      [label]="t().about.label"
+      [heading]="t().about.heading"
+      [accent]="t().about.headingAccent"
+    />
 
-    <div class="ab__body" appReveal [appRevealDelay]="80">
+    <div class="ab__text" appReveal [appRevealDelay]="100">
       @for (paragraph of t().about.paragraphs; track $index) {
-        <p class="ab__p">{{ paragraph }}</p>
+        <p>{{ paragraph }}</p>
       }
+    </div>
 
-      <dl class="ab__meta">
-        <div class="ab__item">
-          <dt>{{ t().education.heading }}</dt>
-          @for (item of education; track item.institution) {
-            <dd>
-              <span class="ab__degree">{{ item.degree[locale()] }}</span>
-              <span class="ab__where">{{ item.institution }}</span>
-              <span class="ab__when">
-                {{ period(item.start, item.end) }}
-                @if (item.expected) {
-                  <span>({{ t().education.expected }})</span>
-                }
-              </span>
-            </dd>
-          }
-        </div>
+    <div class="ab__meta">
+      <div class="ab__item" appReveal>
+        <h3>{{ t().education.heading }}</h3>
+        @for (item of education; track item.institution) {
+          <p>{{ item.degree[locale()] }}</p>
+          <p class="ab__quiet">{{ item.institution }}</p>
+          <p class="ab__quiet">
+            {{ period(item.start, item.end) }}
+            @if (item.expected) {
+              ({{ t().education.expected }})
+            }
+          </p>
+        }
+      </div>
 
-        <div class="ab__item">
-          <dt>{{ t().languages.heading }}</dt>
+      <div class="ab__item" appReveal [appRevealDelay]="100">
+        <h3>{{ t().languages.heading }}</h3>
+        <ul>
           @for (language of languages; track $index) {
-            <dd>{{ language[locale()] }}</dd>
+            <li>{{ language[locale()] }}</li>
           }
-        </div>
-      </dl>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
