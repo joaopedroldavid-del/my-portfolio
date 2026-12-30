@@ -1,9 +1,17 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
+
+const ANCHOR_OFFSET_PX = 24;
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,6 +20,7 @@ export const appConfig: ApplicationConfig = {
     // Único consumidor: WeatherApiService, chamado a partir do modal de
     // projetos — é a primeira chamada de rede do site.
     provideHttpClient(),
+    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, ANCHOR_OFFSET_PX])),
     provideRouter(
       routes,
       // Necessário para a navegação por âncora entre as seções (#about, #contact).
@@ -21,7 +30,7 @@ export const appConfig: ApplicationConfig = {
     //
     // Dois motivos. Primeiro, ele é @developerPreview desde a 19 — e a regra
     // deste projeto é não expor API instável em código que serve de vitrine.
-    // Segundo, ele quebrava na prática: cada clique numa âncora (/pt#about) é
+    // Segundo, ele quebrava na prática: cada clique numa âncora (/#about) é
     // uma navegação de rota, disparava uma transição que abortava com
     // "InvalidStateError: Transition was aborted because of invalid state", e a
     // transição abortada deixava resíduo visual na tela.
