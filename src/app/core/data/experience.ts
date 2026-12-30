@@ -27,6 +27,7 @@ export const MAIN_EXPERIENCE: readonly Organization[] = [
             'Aprimorei a autenticação e a gestão de acesso no Keycloak e criei uma biblioteca npm interna de auth guards compartilhada entre os micro-frontends.',
             'Mantenho o ERP legado em Java EE e um microsserviço em Go, e integrei serviços de terceiros para documentos fiscais (NF-e, CT-e, MDF-e, NFS-e).',
             'Uso desenvolvimento orientado a especificação (OpenSpec) e Claude Code para planejamento, implementação e code review, com aprovação de QA antes de cada merge.',
+            'Construção de um agente de IA de desenvolvimento para os sistemas da empresa, orquestrado pelo OpenBot sobre o Claude Code, com classificação de cada tarefa por risco e distribuição entre subagentes de exploração do código, arquitetura, revisão e testes, seguindo o fluxo OpenSpec e as convenções de Java, Angular e Go.',
           ],
           en: [
             'Build Angular micro-frontends and Spring Boot microservices for Cassol Hub, the new platform that takes over modules from the legacy Java EE ERP.',
@@ -35,6 +36,7 @@ export const MAIN_EXPERIENCE: readonly Organization[] = [
             'Improved authentication and access management on Keycloak and built an internal npm library of auth guards shared across the micro-frontends.',
             'Maintain the legacy Java EE ERP and a Go microservice, and integrated third-party services for Brazilian tax documents (NF-e, CT-e, MDF-e, NFS-e).',
             'Use spec-driven development (OpenSpec) and Claude Code for planning, implementation and code review, with QA approval before each merge.',
+            'Development of an AI development agent for the company’s systems, orchestrated by OpenBot on top of Claude Code, with risk-based classification of each task and delegation to subagents for code exploration, architecture, review and testing, following the OpenSpec workflow and the Java, Angular and Go conventions.',
           ],
         },
         tech: [

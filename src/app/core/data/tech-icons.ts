@@ -46,6 +46,7 @@ export const GENERIC_TECH_ICONS: Readonly<Record<string, UiIcon>> = {
   LLM: 'chat',
   'Native Federation': 'components',
   OpenAI: 'spark',
+  OpenBot: 'spark',
   Oracle: 'database',
   Playwright: 'browser-check',
   'Power BI': 'chart',

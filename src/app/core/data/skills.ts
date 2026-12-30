@@ -71,7 +71,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     id: 'ai',
     label: { pt: 'IA', en: 'AI' },
-    items: ['LangChain', 'Claude Code', 'Codex', 'Cursor'],
+    items: ['LangChain', 'Claude Code', 'OpenBot', 'Codex', 'Cursor'],
   },
   {
     id: 'tools',
