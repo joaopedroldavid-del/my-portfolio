@@ -1,36 +1,29 @@
 @use 'mixins' as m;
 
 .ab {
-  @include m.tile(var(--surface));
+  padding-block: var(--section-y);
 }
 
 .ab__grid {
   @include m.container;
   display: grid;
-  justify-items: center;
-  gap: var(--sp-12);
+  gap: var(--sp-10);
 }
 
-.ab__heading {
-  @include m.section-title;
-}
+.ab__text {
+  display: grid;
+  gap: var(--sp-6);
+  max-width: 46rem;
+  color: var(--muted);
 
-.ab__body {
-  max-width: var(--measure);
-}
-
-.ab__p {
-  font-size: var(--text-lead);
-  line-height: 1.5;
-  letter-spacing: 0.011em;
-
-  + .ab__p {
-    margin-top: var(--sp-6);
+  p:first-child {
+    color: var(--ink);
+    font-size: var(--text-lead);
+    line-height: 1.55;
   }
 }
 
 .ab__meta {
-  margin-top: var(--sp-12);
   display: grid;
   gap: var(--sp-4);
 
@@ -40,38 +33,18 @@
 }
 
 .ab__item {
-  padding: var(--sp-6);
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-}
+  @include m.glow-card;
+  padding: var(--sp-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 
-.ab__item dt {
-  font-size: var(--text-body);
-  font-weight: 600;
-  margin-bottom: var(--sp-3);
-}
-
-.ab__item dd {
-  font-size: var(--text-sm);
-
-  + dd {
-    margin-top: var(--sp-3);
+  h3 {
+    margin-bottom: var(--sp-3);
+    font-weight: 600;
   }
 }
 
-.ab__degree,
-.ab__where,
-.ab__when {
-  display: block;
-}
-
-.ab__where,
-.ab__when {
+.ab__quiet {
   color: var(--muted);
-}
-
-.ab__when {
-  @include m.label;
-  font-weight: 400;
-  margin-top: var(--sp-1);
+  font-size: var(--text-sm);
 }
