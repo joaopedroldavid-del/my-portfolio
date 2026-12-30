@@ -2,7 +2,7 @@
 
 ## O que é este projeto
 
-Portfólio pessoal bilíngue (PT-BR / EN-US) de João Pedro Lourenço David,
+Portfólio pessoal, só em inglês, de João Pedro Lourenço David,
 desenvolvedor full-stack.
 
 O site **é** o projeto de showcase. Consequência direta para qualquer
@@ -17,17 +17,17 @@ Trajetória deve depender de onde ele trabalha no momento.
 
 A seção **Projetos** reúne projetos dele com algo público para mostrar —
 repositório, demo ou site em produção. Hoje: o e-commerce da Ita Calçados
-(link para o site) e o `ai-weather-forecasting` (demo no modal). O cartão
-inteiro é o elemento clicável (`.pj__overlay`, um único `<button>` ou `<a>`
-cobrindo o cartão): com demo (`cities`) abre o modal ("Clique para testar");
-sem demo e com `siteUrl` abre o site ("Visitar site"). Se houver os dois, vence
-a demo. A seção não tem frase de introdução, só o título.
+(link para o site) e o `ai-weather-forecasting` (demo no modal). Cada cartão tem
+duas ações separadas: "Ler o case" (página própria) e "Visitar site" ou
+"Testar", conforme o projeto tenha `siteUrl` ou `cities`. Se houver os dois,
+vence a demo.
 
-Site de página única com 5 seções, prerenderizado em build time. **Em produção
-na Vercel** em `https://www.joaopedroldavid.dev` (o domínio sem `www` responde
+Página inicial com 8 seções (Hero, Sobre, Em números, Como trabalho,
+Trajetória, Projetos, Tecnologias, Contato) e uma página por case, tudo
+prerenderizado em build time. **Em produção na Vercel** em `https://www.joaopedroldavid.dev` (o domínio sem `www` responde
 com 308 para ele). Ainda há ajustes pendentes (ver [Pendências](#pendências)).
 
-Objetivo: um recrutador PT ou EN encontra no Google e lê em 90 segundos.
+Objetivo: um recrutador encontra no Google e lê em 90 segundos.
 
 ## Stack
 
@@ -47,7 +47,7 @@ Objetivo: um recrutador PT ou EN encontra no Google e lê em 90 segundos.
 npm install          # instalar dependências
 npm start            # servidor de desenvolvimento (porta 4200)
 npm run build        # build de produção com prerender das 3 rotas
-npm test             # Vitest, 23 testes
+npm test             # Vitest, 58 testes
 npx tsc --noEmit -p tsconfig.app.json   # typecheck isolado, mais rápido que o build
 ```
 
@@ -63,33 +63,41 @@ produção, então não existe leitura de `.env` depois do build.
 ```
 src/
   app/
-    app.routes.ts          → /pt, /en literais + chooser em '' + 404
+    app.routes.ts          → / e /work/<slug> literais + 404
     app.routes.server.ts   → RenderMode por rota (tudo Prerender, exceto '**')
     core/
-      i18n/                → serviço de locale, dicionários PT/EN, model
+      i18n/                → textos da interface (`en.ts`); o português aguarda remoção
+      seo/                 → PageMetaService: título, canonical e Open Graph por página
       theme/               → serviço de tema, ciclo de escolha, model
-      data/                → conteúdo tipado (experiência, skills, contato, formação, projetos)
+      data/                → conteúdo tipado (experiência, skills, contato, formação, projetos, cases, números, busca simulada, ícones)
       weather/             → cliente da API de clima (WeatherApiService) + conversão de data
       site.ts              → SITE_URL e constantes de Open Graph
     layout/
-      shell/               → casca por idioma; injeta data.locale no i18n
+      shell/               → cabeçalho, rodapé e router-outlet
       header/  footer/
+    pages/
+      home/  case-study/
     sections/
-      hero/  about/  skills/  projects/  experience/  contact/
+      hero/  about/  numbers/  how-i-work/  experience/  projects/  skills/  contact/
     shared/
       reveal/              → diretiva + serviço de revelação no scroll
+      motion/              → decide se animação contínua pode rodar (pausa, aba oculta, preferência)
+      code-backdrop/       → fundo de caracteres em canvas; abre espaço para o mouse
+      code-ring/           → onda de caracteres do Como trabalho, uma vez por visita
+      search-demo/         → busca simulada do Hero
+      count-up/  section-heading/  tech-badge/  icon/  api-example/
       project-modal/       → dialog de "testar projeto" (primeiro modal do site)
-      locale-redirect/     → página '/' com escolha de idioma
       not-found/
   styles/
+    _fonts.scss            → IBM Plex e Caveat auto-hospedadas e fonte de reserva
     _tokens.scss           → paleta dos dois temas, tipografia, espaçamento, movimento
-    _mixins.scss           → bp(), container, label, focus-ring, motion-safe
+    _mixins.scss           → bp(), container, label, tag, dot, glow-card, tone-band, bullet-list, focus-ring, motion-safe
     _reset.scss
   styles.scss              → folha global; importa os parciais na ordem correta
   index.html               → script síncrono anti-flash de tema + classe .js
 
 public/
-  img/  cv/  og/
+  img/  cv/  og/  fonts/  icons/
 ```
 
 O `includePaths` do `angular.json` aponta para `src/styles`, então dentro de
@@ -108,15 +116,13 @@ componentes basta `@use 'mixins' as m;` — sem caminho relativo.
 
 ### Idioma
 
-- **A URL é a fonte da verdade do idioma.** Nunca o `localStorage`. Ele guarda
-  apenas para qual idioma redirecionar quando alguém chega em `/`.
-- Rotas são **literais** (`/pt`, `/en`), não `/:lang`. Assim o crawler do
-  prerender descobre as duas sozinho, sem `getPrerenderParams`.
-- O dicionário português (`core/i18n/pt.ts`) é a **fonte da forma**:
-  `export type Dict = typeof PT`. O inglês é `const EN: Dict`, então chave
-  faltando ou sobrando é erro de compilação.
-- Âncoras de seção são **neutras de idioma** (`#about`, não `#sobre`), porque o
-  seletor de idioma usa `preserveFragment`.
+- **O site é só em inglês** e responde na raiz (`/`). Não há seletor de idioma.
+- `/pt`, `/en` e os cases antigos redirecionam (308) no `vercel.json`, para não
+  quebrar links já enviados. Não remova.
+- Textos da interface ficam em `core/i18n/en.ts`; conteúdo, em `core/data/`.
+- **Resto do português:** `pt.ts`, `locale.model.ts` e o campo `pt` de
+  `Translated<T>` não aparecem no site. Só existem porque testes antigos os
+  usam. Até a remoção, chave ou texto novo precisa dos dois campos.
 
 ### Tema
 
@@ -134,35 +140,64 @@ componentes basta `@use 'mixins' as m;` — sem caminho relativo.
 - Breakpoints só via `@include m.bp(md)` — mobile-first, sempre `min-width`.
 - Movimento sempre dentro de `@include m.motion-safe` ou de um
   `@media (prefers-reduced-motion: no-preference)`.
+- Deslocamento em hover usa `translate: 0 calc(-4px * var(--lift))`. `--lift` vale
+  0 com movimento reduzido ou com as animações pausadas (`.motion-paused` no
+  `<html>`).
 
 ### Cor de texto sobre o accent
 
-Use **`var(--accent-on)`**, nunca `white`. Hoje o accent é o mesmo azul nos
-dois temas e o token vale branco nos dois (4,7:1), mas o token existe para que
-uma troca de accent não exija caçar `white` pelo código.
+Use **`var(--accent-on)`**, nunca `white`: o accent é o mesmo azul nos dois
+temas, com texto escuro. Branco sobre ele dá 3,68:1, abaixo do AA.
 
-Azul como **texto** usa `var(--link)`, não `var(--accent)`: o azul de botão
-(`#0071e3`) dá só 4,47:1 sobre preto e 3,58:1 sobre a superfície escura.
+São três tokens de azul, cada um com um papel:
+
+- `--accent`: fundo de botão.
+- `--link`: texto pequeno em azul. No tema claro é um pouco mais escuro, para
+  passar no AA.
+- `--accent-display`: texto grande e decoração.
 
 ### Direção visual
 
-O visual segue o design system extraído do apple.com: `--bg` / `--surface`
-neutros, um azul, títulos em peso 600 com a fonte do sistema (nenhuma fonte é
-baixada), botões pill (`.btn.btn--primary`; `.btn--secondary` é a versão contornada
-que preenche no hover; `.arrow-external` / `.arrow-download` marcam nova aba e
-download) e links com chevron (`.link-more`),
-ambos globais em `styles.scss`. Cada seção é uma faixa full-bleed via
-`@include m.tile(...)` com título `@include m.section-title`; o Contato usa
-`.tile-dark`, que redefine a paleta escura só dentro da faixa.
+O mesmo azul nos dois temas, IBM Plex e cantos arredondados. A linguagem visual e
+a ordem dos tópicos partem do brenobrum.com; textos, foto e dados são do João.
 
-- **Não reintroduza fontes auto-hospedadas** sem decidir junto: a stack do
-  sistema é proposital (zero download, SF em aparelhos Apple).
-- Chips de tecnologia usam texto `--ink` sobre `--fill-quiet`; `--muted` sobre
-  `--fill-quiet` falha AA.
-- Cartões de Projetos: no hover/foco o overlay aplica `--veil` + blur e mostra
-  a ação; em telas sem hover (`@media (hover: none)`) o rótulo fica sempre
-  visível, em `--link`, no rodapé do cartão. Não coloque outro elemento
-  clicável dentro do cartão — o overlay cobre tudo.
+- **Tipografia:** IBM Plex Sans (300, 400, 500, 600) e Mono (400), auto-hospedadas em
+  `public/fonts/` com a licença. Títulos em peso 400, com a segunda parte em
+  `--accent-display`. O nome do arquivo leva a versão, porque o cache é eterno.
+- **Nome no cabeçalho:** Caveat 600 (`--font-hand`), só ali. O arquivo tem apenas
+  letras do português, espaço, hífen, ponto e apóstrofo.
+- **Título de seção:** `<app-section-heading>` com rótulo, título e destaque.
+- **Botões:** `.btn.btn--primary` e `.btn--secondary`, globais em `styles.scss`.
+- **Ícones:** `<app-icon name>` usa `public/icons/ui.svg` (traço, cor do texto);
+  marcas ficam em `public/icons/tech.svg`. Nome novo entra também em
+  `core/data/ui-icon.ts`. `<app-brand-mark>` mostra a logo da empresa
+  (`core/data/logos.ts`, arquivos em `public/img/logos/`) ou, sem logo, um ícone.
+- **Tons:** `data-tone="orange|violet|blue"` define `--tone`, usado pelas
+  faixas (`m.tone-band`) e por `<app-brand-mark>`. Nunca em texto. `--tone-reach` define até onde o
+  tom desce na faixa.
+- **Hero:** centralizado com foto redonda abaixo de `xl` (1280 px); duas colunas
+  com foto grande a partir daí.
+- **Telas dos projetos:** capturas públicas em `public/img/<slug>/`. Projeto sem
+  tela usa `example`, com um exemplo real da documentação da API.
+- **Cartões do Sobre:** `@include m.glow-card`, com brilho azul no canto superior
+  esquerdo.
+- **Contato:** `.tile-dark` redefine a paleta escura só dentro da faixa.
+- **Projetos:** até dois aparecem em faixa. Do terceiro em diante, só o primeiro
+  fica em faixa e o resto vai para a grade de `project-card/` (regra em
+  `projects-layout.ts`).
+- **Chuva de caracteres:** `strength="strong"` só no Hero; o padrão é `soft`.
+- **Animação** em canvas ou por tempo (chuva, onda, busca) depende de `MotionService.running()` e
+  precisa ter o botão de pausa do cabeçalho.
+- **Foto:** `public/img/portrait.webp`, com fundo transparente, serve aos dois
+  temas. Os ombros vão até a borda do arquivo, e a máscara arredondada do Hero esconde
+  esse corte.
+
+### Cases
+
+- Conteúdo em `core/data/case-studies.ts`. Um case novo precisa da entrada ali,
+  e do projeto com o mesmo `id` em `projects.ts`. As rotas saem dessa lista.
+- Só fatos com fonte (currículo ou repositório). Sem número de venda ou de uso
+  que não exista.
 
 ## ⚠️ NÃO FAÇA
 
@@ -218,11 +253,8 @@ ambos globais em `styles.scss`. Cada seção é uma faixa full-bleed via
 - **Não use `as const` nos dicionários.** Ele fixaria os valores como tipos
   literais (`"Sobre"` em vez de `string`) e o dicionário inglês não conseguiria
   atribuir os próprios textos. Sem ele a segurança de chave continua intacta.
-- **Não crie `Record<Locale, Experience[]>`.** O padrão é esqueleto único com
-  campos bilíngues (`Translated<T>`), que torna divergência de quantidade ou
-  ordem entre idiomas estruturalmente impossível.
-- **Não coloque texto traduzido em campos neutros.** `tech` e `SkillGroup.items`
-  contêm apenas nomes próprios (Java, Oracle). Habilidade conceitual traduzida
+- **Não coloque frases em campos de nomes próprios.** `tech` e `SkillGroup.items`
+  contêm apenas nomes próprios (Java, Oracle). Habilidade conceitual
   vai em `bullets` ou no rótulo do grupo.
 - **Não use `any`.** Se precisar, justifique em comentário.
 
@@ -231,7 +263,7 @@ ambos globais em `styles.scss`. Cada seção é uma faixa full-bleed via
 - **Não adicione barra ou porcentagem de proficiência** nas skills. Foi decisão
   explícita: é arbitrário e frágil de defender em entrevista.
 - **Não intercale os trabalhos paralelos entre os cargos de uma empresa.** Eles
-  ficam em "Projetos paralelos" / "Side work" (`SIDE_EXPERIENCE`), depois da
+  ficam em "Side work" (`SIDE_EXPERIENCE`), depois da
   trajetória principal, que precisa continuar lida como progressão.
 - **Não adicione formulário de contato.** Exige backend, cria ponto de falha e
   quase ninguém preenche.
@@ -244,16 +276,16 @@ ambos globais em `styles.scss`. Cada seção é uma faixa full-bleed via
   Sass). Use `@use 'sass:map'` e `map.get`.
 - **Não adicione chaves fora do schema no `vercel.json`** (ex.: `comment`). A
   Vercel valida contra schema e o deploy falha.
-- **Não adicione redirect de `/` para `/pt`** no `vercel.json`. A raiz detecta o
-  idioma do browser; um 308 entregaria português a um recrutador estrangeiro. O
-  motivo está em `DEPLOY.md`.
 
 ## Testes
 
-- 23 testes em 6 arquivos, cobrindo **lógica real** — nada de teste de
+- 58 testes em 16 arquivos, cobrindo **lógica real** — nada de teste de
   componente estático, que não agrega.
-- O que é coberto: ciclo de tema, formatação de data por idioma, detecção de
-  locale do browser, paridade estrutural dos dicionários.
+- O que é coberto: ciclo de tema, formatação de data, detecção de
+  locale do browser, paridade estrutural dos dicionários, metadados por página,
+  cases, cabeçalho que se recolhe, busca simulada, contagem,
+  chamadas ao serviço de clima, foco preso no modal, cópia do e-mail, destaque
+  dos números e existência de cada ícone usado.
 - Rodar: `npm test`.
 - **Ao alterar `nextChoice`, `formatYearMonth`, `formatRange` ou
   `localeFromLanguages`, rode os testes.** Eles foram validados por mutação:
@@ -286,8 +318,7 @@ estrutura:
 
 | O que | Onde | Situação |
 |---|---|---|
-| Foto de perfil | `public/img/portrait.svg` | Placeholder "JP". Substituir o arquivo basta — sem mudança de código. |
-| Instruções do modal de Projetos | `core/i18n/pt.ts` e `en.ts` | Rascunho marcado com `TODO(joão)`. Hero e Sobre já foram revisados por ele. |
+| Instruções do modal de Projetos | `core/i18n/en.ts` | Rascunho marcado com `TODO(joão)`. Hero e Sobre já foram revisados por ele. |
 | URL do LinkedIn | `core/data/contact.ts` | Conferir uma vez. O currículo traz um formato inválido (sem `/in/`, com acentos, que slugs do LinkedIn não aceitam); o valor atual é a forma ASCII. |
 
 **Resolvido:**
@@ -295,23 +326,21 @@ estrutura:
 - `SITE_URL` em `core/site.ts` aponta para `https://www.joaopedroldavid.dev`,
   a URL final, com `www`. Não use a forma sem `www`: ela responde com redirect,
   e canonical e `og:url` devem apontar para a URL que serve a página com 200.
-- Os PDFs do currículo estão em `public/cv/`
-  (`Curriculo-JoaoPedroLourencoDavid.pdf` e `Resume-JoaoPedroLourencoDavid.pdf`),
-  e os caminhos em `contact.ts` batem com eles.
+- O site oferece só `public/cv/Resume-JoaoPedroLourencoDavid.pdf`, e o caminho em
+  `contact.ts` bate com ele. O PDF em português continua na pasta, sem link no site.
 
 **Fonte da verdade do conteúdo:** o currículo em inglês
 (`Resume-JoaoPedroLourencoDavid.pdf`). Trajetória, tecnologias, idiomas e o
-cargo do hero seguem esse currículo. O PDF em português é uma tradução dele;
-ao trocar o currículo em inglês, os dados em `core/data/` e o PDF em português
-precisam ser atualizados junto.
+cargo do hero seguem esse currículo. Ao trocá-lo, atualize também os dados em
+`core/data/`.
 
 ⚠️ **Bloqueio externo — CORS na API de clima:** `ai-weather-forecasting` não
 tem `CORSMiddleware` configurado. Sem isso, o navegador bloqueia a chamada do
 modal de Projetos para a API a partir do domínio do portfólio. Precisa ser
 corrigido naquele repositório (fora do escopo deste), não aqui.
 
-⚠️ **Acoplamento por nome de arquivo:** os caminhos em `contact.ts` são strings
-literais. Renomear um PDF sem atualizar o código gera **404 silencioso** — o link
+⚠️ **Acoplamento por nome de arquivo:** o caminho em `contact.ts` é uma string
+literal. Renomear um PDF sem atualizar o código gera **404 silencioso** — o link
 continua clicável e nada no build acusa. Após qualquer troca de arquivo em
 `public/cv/`, confira que cada `href="/cv/..."` do HTML gerado corresponde a um
 arquivo existente em `dist/my-portfolio/browser/cv/`.
