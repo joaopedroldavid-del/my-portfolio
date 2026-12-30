@@ -1,0 +1,78 @@
+:host {
+  display: grid;
+}
+
+article {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.cover {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  app-api-example {
+    display: block;
+    padding: var(--sp-6) var(--sp-6) 0;
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.logo {
+  --mark-size: 36px;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: var(--sp-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-6);
+}
