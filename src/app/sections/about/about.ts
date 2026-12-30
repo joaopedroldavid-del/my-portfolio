@@ -4,10 +4,11 @@ import { EDUCATION, LANGUAGES } from '../../core/data/education';
 import { YearMonth, formatYearMonth } from '../../core/data/content.model';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { Reveal } from '../../shared/reveal/reveal';
+import { SectionHeading } from '../../shared/section-heading/section-heading';
 
 @Component({
   selector: 'app-about',
-  imports: [Reveal],
+  imports: [Reveal, SectionHeading],
   templateUrl: './about.html',
   styleUrl: './about.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
