@@ -2,20 +2,11 @@
 
 ## Antes do primeiro deploy
 
-Um arquivo ainda é placeholder:
+O currículo que o site oferece é `public/cv/Resume-JoaoPedroLourencoDavid.pdf`.
+`public/cv/Curriculo-JoaoPedroLourencoDavid.pdf` continua publicado, mas nenhuma
+página aponta para ele.
 
-| Arquivo | O que é |
-|---|---|
-| `public/img/portrait.svg` | Foto de perfil. Hoje é um placeholder "JP". Substituir o arquivo basta. |
-
-Os currículos já estão no lugar:
-
-| Arquivo | Idioma |
-|---|---|
-| `public/cv/Curriculo-JoaoPedroLourencoDavid.pdf` | português |
-| `public/cv/Resume-JoaoPedroLourencoDavid.pdf` | inglês |
-
-Os caminhos ficam em `src/app/core/data/contact.ts` como strings literais.
+O caminho fica em `src/app/core/data/contact.ts` como string literal.
 Renomear um PDF sem atualizar o código gera **404 silencioso**: o link continua
 clicável e o build não acusa nada. Depois de qualquer troca, rode `npm run build`
 e confirme que cada `href="/cv/..."` do HTML gerado tem arquivo correspondente em
@@ -26,33 +17,30 @@ e confirme que cada `href="/cv/..."` do HTML gerado tem arquivo correspondente e
 Feito: `SITE_URL` em `src/app/core/site.ts` aponta para
 `https://www.joaopedroldavid.dev`. Ao trocar de domínio, atualize-o com a URL
 final (a que responde 200, não a que redireciona). Ela alimenta
-canonical, hreflang e Open Graph, e OG **exige URL absoluta** — com o valor
+canonical e Open Graph, e OG **exige URL absoluta** — com o valor
 errado o preview do link no LinkedIn e no WhatsApp cai para texto puro.
 
 ## Configuração da Vercel
 
 Nenhuma configuração manual é necessária: o preset Angular detecta o projeto,
-roda `ng build` e serve `dist/my-portfolio/browser`. As rotas prerenderizadas
-`/pt` e `/en` são servidas pelo handler de filesystem, que é avaliado antes do
+roda `ng build` e serve `dist/my-portfolio/browser`. As 3 rotas
+prerenderizadas (`/` e os cases em `/work/`) são servidas pelo handler de filesystem, que é avaliado antes do
 fallback de SPA.
 
 ### Sobre o `vercel.json`
 
-Ele contém **apenas** cabeçalhos de cache, em duas faixas:
+Ele contém os redirects dos endereços antigos e cabeçalhos de cache, em três
+faixas:
 
 - `*.js` / `*.css` — a saída do build tem hash no nome, então cache eterno é seguro
-- `/img`, `/cv`, `/og` — serão trocados durante a configuração; cache de 1 dia
+- `/fonts/*.woff2` — a versão está no nome do arquivo; cache eterno
+- `/img`, `/cv`, `/og`, `/icons` — podem ser trocados sem mudar de nome; cache de 1 dia
 
-### Por que NÃO há redirect de `/` para `/pt`
+### Redirects dos endereços antigos
 
-A raiz é uma página prerenderizada que mostra os dois idiomas como links e, no
-browser, redireciona conforme `localStorage` e depois `navigator.languages`.
-
-Um redirect 308 na Vercel seria mais rápido, mas ignoraria o idioma do
-visitante: um recrutador estrangeiro abrindo o domínio nu receberia português.
-Como o portfólio tem dois mercados como alvo, a detecção vale o custo de uma
-pintura. A raiz também traz `canonical` para `/pt`, então buscadores não a
-tratam como conteúdo duplicado.
+`/pt` e `/en` levam a `/`, e `/pt/work/<slug>` e `/en/work/<slug>` levam a
+`/work/<slug>`, com 308. Só valem na Vercel: em `npm start` esses endereços
+mostram o 404.
 
 ## Comandos
 
