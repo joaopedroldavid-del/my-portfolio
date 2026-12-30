@@ -1,91 +1,103 @@
-import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  PLATFORM_ID,
+  DestroyRef,
+  ElementRef,
   afterNextRender,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
+import { CONTACT } from '../../core/data/contact';
 import { I18nService } from '../../core/i18n/i18n.service';
-import { LOCALES, LOCALE_STORAGE_KEY, Locale } from '../../core/i18n/locale.model';
 import { ThemeService } from '../../core/theme/theme.service';
+import { Icon } from '../../shared/icon/icon';
+import { MotionService } from '../../shared/motion/motion.service';
+import { HeaderPosition, nextHeaderPosition } from './header-visibility';
 
-/** Âncoras neutras de idioma — ver o comentário em `SECTIONS`. */
-type SectionId = 'about' | 'skills' | 'projects' | 'experience' | 'contact';
+const WIDE_SCREEN = '(min-width: 1024px)';
+
+type SectionId = 'about' | 'experience' | 'projects' | 'skills' | 'contact';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [Icon, NgTemplateOutlet, RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'closeMenuAndFocus()',
+    '(window:resize)': 'closeMenuOnWideScreen()',
+  },
 })
 export class Header {
   private readonly i18n = inject(I18nService);
   private readonly theme = inject(ThemeService);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly menuButton = viewChild.required<ElementRef<HTMLElement>>('menuButton');
+  protected readonly motion = inject(MotionService);
 
   protected readonly t = this.i18n.t;
-  protected readonly locale = this.i18n.locale;
-  protected readonly locales = LOCALES;
   protected readonly themeChoice = this.theme.choice;
+  protected readonly resumeHref = CONTACT.resume;
 
-  /**
-   * Os ids das âncoras são neutros de idioma de propósito.
-   *
-   * O seletor de idioma usa `preserveFragment`, então quem está lendo
-   * /pt#experience continua em /en#experience ao trocar. Se as âncoras fossem
-   * traduzidas (#trajetoria vs #experience), a troca cairia numa âncora
-   * inexistente e o leitor perderia a posição na página.
-   */
   protected readonly sections: readonly SectionId[] = [
     'about',
-    'skills',
-    'projects',
     'experience',
+    'projects',
+    'skills',
     'contact',
   ];
 
-  /** Alterna a borda inferior do header depois do topo da página. */
-  private readonly _scrolled = signal(false);
-  protected readonly scrolled = this._scrolled.asReadonly();
+  private readonly position = signal<HeaderPosition>({ y: 0, hidden: false });
+  protected readonly menuOpen = signal(false);
+  protected readonly scrolled = computed(() => this.position().y > 8);
+  protected readonly hidden = computed(() => this.position().hidden && !this.menuOpen());
 
   /** Rótulo do estado atual do tema — o ciclo tem três estados e o botão
       precisa comunicar qual está ativo. */
-  protected readonly themeLabel = computed(() => this.t().theme[this.themeChoice()]);
+  protected readonly themeLabel = computed(
+    () => `${this.t().a11y.themeLabel}: ${this.t().theme[this.themeChoice()]}`,
+  );
+
+  protected readonly motionLabel = computed(() =>
+    this.motion.paused() ? this.t().a11y.resumeMotion : this.t().a11y.pauseMotion,
+  );
 
   constructor() {
-    if (!this.isBrowser) return;
+    const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      const update = () => this._scrolled.set(window.scrollY > 8);
+      const update = () =>
+        this.position.update((position) => nextHeaderPosition(position, window.scrollY));
       update();
       window.addEventListener('scroll', update, { passive: true });
+      destroyRef.onDestroy(() => window.removeEventListener('scroll', update));
     });
-  }
-
-  protected navLabel(id: SectionId): string {
-    return this.t().nav[id];
-  }
-
-  protected localeLabel(locale: Locale): string {
-    return this.t().language.short[locale];
   }
 
   protected toggleTheme(): void {
     this.theme.toggle();
   }
 
-  /** Lembra o idioma escolhido apenas para decidir o destino de '/'. */
-  protected rememberLocale(locale: Locale): void {
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    } catch {
-      /* armazenamento bloqueado — a URL continua sendo a fonte da verdade */
-    }
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  protected closeMenuOnWideScreen(): void {
+    if (this.menuOpen() && matchMedia(WIDE_SCREEN).matches) this.closeMenu();
+  }
+
+  protected closeMenuAndFocus(): void {
+    if (!this.menuOpen()) return;
+    this.closeMenu();
+    this.menuButton().nativeElement.focus();
   }
 }
