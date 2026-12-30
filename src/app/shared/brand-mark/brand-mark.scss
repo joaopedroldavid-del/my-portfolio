@@ -1,0 +1,21 @@
+:host {
+  --size: var(--mark-size, 56px);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--size) * 0.28);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  color: var(--tone);
+  font-size: calc(var(--size) / 2);
+}
+
+img {
+  width: auto;
+  height: calc(var(--size) - 2px);
+  max-width: none;
+}
