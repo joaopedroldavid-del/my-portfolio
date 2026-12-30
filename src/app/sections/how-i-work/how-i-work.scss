@@ -1,0 +1,68 @@
+@use 'mixins' as m;
+
+.hw {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 56rem);
+  overflow: hidden;
+}
+
+.hw__inner {
+  @include m.container;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-6);
+  padding-block: var(--section-y);
+  text-align: center;
+
+  h2 {
+    font-size: var(--text-statement);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+}
+
+.hw__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+
+  app-icon {
+    color: var(--accent-display);
+  }
+}
+
+.hw__accent {
+  display: block;
+  color: var(--accent-display);
+}
+
+@include m.motion-safe {
+  @supports (animation-timeline: view()) {
+    .hw__accent {
+      animation: hw-light linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 45%;
+
+      :host-context(.motion-paused) & {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes hw-light {
+  from {
+    color: var(--muted);
+  }
+}
