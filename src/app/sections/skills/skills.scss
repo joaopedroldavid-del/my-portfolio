@@ -1,83 +1,34 @@
 @use 'mixins' as m;
 
 .sk {
-  @include m.tile;
+  padding-block: var(--section-y);
 }
 
-.sk__grid {
+.sk__inner {
   @include m.container;
   display: grid;
-  justify-items: center;
-  gap: var(--sp-6);
-}
-
-.sk__heading {
-  @include m.section-title;
-}
-
-.sk__body {
-  width: 100%;
-  display: grid;
-  justify-items: center;
-}
-
-.sk__lead {
-  color: var(--muted);
-  font-size: var(--text-lead);
-  letter-spacing: 0.011em;
-  line-height: 1.38;
-  text-align: center;
-  max-width: 46ch;
+  gap: var(--sp-12);
 }
 
 .sk__groups {
-  width: 100%;
-  margin-top: var(--sp-12);
   display: grid;
-  gap: var(--sp-4);
-
-  @include m.bp(md) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include m.bp(lg) {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  gap: var(--sp-10);
 }
 
 .sk__group {
-  display: grid;
-  align-content: start;
-  gap: var(--sp-3);
-  padding: var(--sp-6);
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-}
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--border);
 
-.sk__label {
-  font-size: var(--text-body);
-  font-weight: 600;
-}
+  h3 {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+  }
 
-.sk__items {
-  display: flex;
-  flex-wrap: wrap;
-  // O gap horizontal maior é o que separa os itens visualmente — sem pílulas
-  // nem bordas, que adicionariam ruído a uma seção que é essencialmente uma
-  // lista de nomes.
-  gap: var(--sp-1) var(--sp-4);
-}
-
-.sk__item {
-  font-size: var(--text-sm);
-  color: var(--muted);
-  position: relative;
-
-  // Separador tipográfico entre itens, em vez de borda ao redor de cada um.
-  + .sk__item::before {
-    content: '·';
-    position: absolute;
-    left: calc(var(--sp-4) / -2);
-    transform: translateX(-50%);
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
   }
 }
