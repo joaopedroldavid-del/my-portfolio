@@ -1,19 +1,25 @@
 import { Routes } from '@angular/router';
 
+import { CASE_STUDIES } from './core/data/case-studies';
 import { Shell } from './layout/shell/shell';
-import { LocaleRedirect } from './shared/locale-redirect/locale-redirect';
+import { Home } from './pages/home/home';
 import { NotFound } from './shared/not-found/not-found';
 
+const caseStudyRoutes: Routes = CASE_STUDIES.map(({ slug }) => ({
+  path: `work/${slug}`,
+  loadComponent: () => import('./pages/case-study/case-study').then((m) => m.CaseStudyPage),
+  data: { slug },
+}));
+
 /**
- * Rotas literais por idioma, em vez de um parâmetro '/:lang'.
- *
- * O motivo é o prerender: com caminhos literais, o crawler do build descobre
- * '/pt' e '/en' sozinho a partir do router. Com um parâmetro, seria necessário
- * declarar `getPrerenderParams` para enumerar os valores possíveis.
+ * Rotas literais por case, em vez do parâmetro '/:slug': endereço desconhecido
+ * cai direto no 404, sem validação à parte.
  */
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', component: LocaleRedirect },
-  { path: 'pt', component: Shell, data: { locale: 'pt' } },
-  { path: 'en', component: Shell, data: { locale: 'en' } },
+  {
+    path: '',
+    component: Shell,
+    children: [{ path: '', pathMatch: 'full', component: Home }, ...caseStudyRoutes],
+  },
   { path: '**', component: NotFound },
 ];
