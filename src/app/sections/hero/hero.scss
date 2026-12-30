@@ -1,137 +1,223 @@
 @use 'mixins' as m;
 
 .hero {
-  @include m.container;
-  // Compensa o header fixo e ainda dá o respiro alto da seção.
-  padding-block: calc(var(--nav-h) + var(--sp-16)) var(--section-y);
-  text-align: center;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+
+  @include m.bp(xl) {
+    min-height: min(100svh, 60rem);
+  }
+}
+
+.hero app-code-backdrop {
+  top: var(--nav-h);
+  mask-image: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.5),
+    transparent 12%,
+    transparent 88%,
+    rgb(0 0 0 / 0.5)
+  );
 
   @include m.bp(md) {
-    padding-top: calc(var(--nav-h) + var(--sp-20));
+    mask-image: linear-gradient(90deg, #000, transparent 24%, transparent 76%, #000);
   }
 
-  @include m.bp(lg) {
-    text-align: start;
+  @include m.bp(xl) {
+    mask-image: linear-gradient(90deg, transparent 47%, #000 64%);
   }
 }
 
 .hero__grid {
+  @include m.container(var(--max-w-wide));
+  position: relative;
   display: grid;
-  justify-items: center;
-  gap: var(--sp-12);
+  padding-block: calc(var(--nav-h) + var(--sp-8)) var(--sp-16);
 
-  @include m.bp(lg) {
-    grid-template-columns: 1.3fr 1fr;
+  @include m.bp(xl) {
     align-items: center;
-    gap: var(--sp-16);
+    padding-block: calc(var(--nav-h) + var(--sp-6)) 0;
   }
 }
 
 .hero__text {
   display: grid;
   justify-items: center;
+  min-width: 0;
+  text-align: center;
 
-  @include m.bp(lg) {
+  @include m.bp(xl) {
     justify-items: start;
+    width: 46%;
+    padding-bottom: var(--sp-6);
+    text-align: start;
   }
 }
 
-.hero__eyebrow {
-  font-family: var(--font-display);
-  font-size: var(--text-lead);
-  font-weight: 600;
-  letter-spacing: 0.011em;
-  line-height: var(--leading-snug);
-  color: var(--muted);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
+.hero__avatar {
+  position: relative;
+  width: 96px;
+  margin-bottom: var(--sp-4);
 
-  @include m.bp(lg) {
-    justify-content: start;
+  @include m.bp(md) {
+    width: 112px;
   }
-}
 
-.hero__headline {
-  margin-top: var(--sp-3);
-  font-family: var(--font-display);
-  font-size: var(--text-display);
-  font-weight: 600;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-display);
-  // Respeita o \n definido no dicionário.
-  white-space: pre-line;
-}
-
-.hero__lead {
-  margin-top: var(--sp-4);
-  max-width: 40ch;
-  font-family: var(--font-display);
-  font-size: var(--text-lead);
-  line-height: 1.38;
-  letter-spacing: 0.011em;
-  color: var(--muted);
-}
-
-.hero__actions {
-  margin-top: var(--sp-8);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-4) var(--sp-8);
-
-  @include m.bp(lg) {
-    justify-content: start;
-  }
-}
-
-.hero__portrait {
-  width: 100%;
-  max-width: 20rem;
-
-  @include m.bp(lg) {
-    justify-self: end;
+  @include m.bp(xl) {
+    display: none;
   }
 
   img {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-lg);
-    // Proporção de retrato garantida mesmo se o arquivo trocar de dimensão.
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1;
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+    background: var(--accent-soft);
+    box-shadow: var(--shadow-lg);
     object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  &::after {
+    @include m.dot;
+    position: absolute;
+    right: 4px;
+    bottom: 8px;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--bg);
   }
 }
 
-// ── Entrada escalonada ───────────────────────────────────────────────────────
-// Um único momento coreografado no carregamento rende mais que microinterações
-// espalhadas. Só para quem aceita movimento.
-@media (prefers-reduced-motion: no-preference) {
-  .hero__eyebrow,
-  .hero__headline,
-  .hero__lead,
-  .hero__actions,
+.hero__badge {
+  @include m.tag;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-body);
+
+  &::before {
+    @include m.dot;
+    width: 6px;
+    height: 6px;
+  }
+}
+
+.hero__headline {
+  margin-top: var(--sp-6);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+
+  @include m.bp(xl) {
+    margin-top: var(--sp-4);
+  }
+
+  span {
+    display: block;
+    color: var(--accent-display);
+  }
+}
+
+.hero__role {
+  margin-top: var(--sp-6);
+  font-weight: 500;
+  text-wrap: balance;
+
+  @include m.bp(xl) {
+    margin-top: var(--sp-4);
+  }
+}
+
+.hero__lead {
+  max-width: 42ch;
+  margin-top: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+  margin-top: var(--sp-8);
+
+  @include m.bp(sm) {
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 29rem);
+  }
+
+  @include m.bp(xl) {
+    margin-top: var(--sp-6);
+  }
+
+  .btn {
+    min-height: 48px;
+    font-size: 1rem;
+
+    @include m.bp(sm) {
+      min-height: 44px;
+      font-size: var(--text-sm);
+    }
+
+    @media (min-width: 1024px) and (pointer: fine) {
+      min-height: 40px;
+    }
+  }
+}
+
+.hero__search {
+  margin-top: var(--sp-6);
+  text-align: start;
+}
+
+.hero__portrait {
+  display: none;
+
+  @include m.bp(xl) {
+    display: block;
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: min(43%, 40rem);
+    mask-image: radial-gradient(52% 85% at 50% 35%, #000 78%, transparent 106%);
+  }
+}
+
+@include m.motion-safe {
+  .hero__text > *,
   .hero__portrait {
     animation: hero-rise var(--dur-slow) var(--ease) both;
   }
 
-  .hero__eyebrow   { animation-delay: 0ms; }
-  .hero__headline  { animation-delay: 80ms; }
-  .hero__lead      { animation-delay: 180ms; }
-  .hero__actions   { animation-delay: 260ms; }
-  .hero__portrait  { animation-delay: 340ms; }
+  .hero__headline {
+    animation-delay: 80ms;
+  }
+  .hero__role {
+    animation-delay: 140ms;
+  }
+  .hero__lead {
+    animation-delay: 180ms;
+  }
+  .hero__actions {
+    animation-delay: 260ms;
+  }
+  .hero__search {
+    animation-delay: 340ms;
+  }
+  .hero__portrait {
+    animation-delay: 200ms;
+  }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
