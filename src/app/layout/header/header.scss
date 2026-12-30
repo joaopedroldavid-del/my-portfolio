@@ -4,121 +4,154 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  // Translucidez com blur: o conteúdo passa por baixo sem sumir.
-  background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: transparent;
   border-bottom: 1px solid transparent;
-  transition: border-color var(--dur) var(--ease);
+
+  @include m.motion-safe {
+    transition:
+      transform var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
 }
 
-// A borda só aparece depois que a página sai do topo — no topo, o header
-// precisa se dissolver no fundo.
 .hd--scrolled {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
 }
 
+.hd--hidden:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
 .hd__inner {
-  @include m.container;
+  @include m.container(var(--max-w-wide));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-6);
+  gap: var(--sp-4);
   height: var(--nav-h);
 }
 
-.hd__mark,
-.hd__link,
-.hd__lang {
+.hd__mark {
   display: inline-flex;
   align-items: center;
-}
-
-.hd__mark {
-  font-size: var(--text-body);
-  font-weight: 600;
-  letter-spacing: var(--tracking-body);
-  color: var(--ink);
+  min-height: 44px;
   flex-shrink: 0;
+  color: var(--accent-display);
+  font-family: var(--font-hand);
+  font-size: var(--text-mark);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .hd__nav {
-  display: none; // Em telas pequenas a página é curta: rolar é mais rápido
-                 // que abrir um menu. Nada de hambúrguer para 4 âncoras.
-  flex: 1;
-  justify-content: center;
-  gap: var(--sp-8);
+  display: none;
+  gap: var(--sp-6);
 
   @include m.bp(lg) {
     display: flex;
   }
 }
 
-.hd__link,
-.hd__lang,
-.hd__theme {
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  color: var(--ink);
-  opacity: 0.8;
-  transition: opacity var(--dur-fast) var(--ease);
+.hd__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
 
   &:hover {
-    opacity: 1;
+    color: var(--ink);
   }
 }
 
 .hd__tools {
   display: flex;
   align-items: center;
-  gap: var(--sp-4);
   flex-shrink: 0;
 }
 
-.hd__langs {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-
-  // Separador tipográfico entre PT e EN.
-  > * + *::before {
-    content: '/';
-    color: var(--muted);
-    margin-right: var(--sp-2);
-  }
-}
-
-.hd__lang--on {
-  font-weight: 600;
-  opacity: 1;
-}
-
-.hd__theme {
+.hd__icon {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-2);
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  font-size: var(--text-sm);
 
-  svg {
-    width: 1rem;
-    height: 1rem;
-    // Ícones desenhados em traço, exceto a metade preenchida do 'system'.
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-  }
-
-  .hd__fill {
-    fill: currentColor;
-    stroke: none;
+  &:hover {
+    color: var(--ink);
   }
 }
 
-// O rótulo de texto do tema só cabe a partir do desktop; abaixo disso o ícone
-// e o aria-label carregam a informação.
-.hd__theme-text {
+.hd svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.hd .hd__fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.hd__resume {
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  margin-left: var(--sp-2);
+  padding-inline: var(--sp-4);
+  border-radius: var(--radius-pill);
+  background: var(--fill-quiet);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hd__wide {
   display: none;
 
-  @include m.bp(xl) {
-    display: inline;
+  @include m.bp(lg) {
+    display: inline-flex;
   }
+}
+
+.hd__narrow {
+  @include m.bp(lg) {
+    display: none;
+  }
+}
+
+.hd__menu:not([hidden]) {
+  display: grid;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  padding: 0 var(--gutter) var(--sp-6);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+
+  @include m.bp(lg) {
+    display: none;
+  }
+
+  .hd__link {
+    justify-content: flex-start;
+    min-height: 52px;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    font-size: var(--text-body);
+  }
+}
+
+.hd__menu-links {
+  display: grid;
 }

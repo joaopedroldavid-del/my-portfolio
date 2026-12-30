@@ -1,38 +1,42 @@
 <section class="hero">
+  <app-code-backdrop strength="strong" />
+
   <div class="hero__grid">
     <div class="hero__text">
-      <p class="hero__eyebrow">
-        <span>{{ t().hero.role }}</span>
-        <span aria-hidden="true">·</span>
-        <span>{{ t().hero.location }}</span>
+      <p class="hero__avatar">
+        <img src="/img/portrait.webp" [alt]="t().about.photoAlt" width="933" height="1105" />
       </p>
 
-      <!-- white-space: pre-line no CSS respeita o \n do dicionário, que é onde
-           a quebra da tagline é decidida — por idioma, não no markup. -->
-      <h1 class="hero__headline">{{ t().hero.headline }}</h1>
+      <p class="hero__badge">{{ t().hero.availability }}</p>
 
+      <h1 class="hero__headline">
+        {{ t().hero.headline }} <span>{{ t().hero.headlineAccent }}</span>
+      </h1>
+
+      <p class="hero__role">{{ t().hero.role }}</p>
       <p class="hero__lead">{{ t().hero.lead }}</p>
 
       <div class="hero__actions">
-        <a class="btn btn--secondary" [routerLink]="'/' + locale()" fragment="experience">
+        <a class="btn btn--primary" routerLink="/" fragment="experience">
           {{ t().hero.ctaExperience }}
+          <app-icon name="chevron-right" />
         </a>
-        <a class="btn btn--secondary arrow-download" [href]="resumeHref()" download>
+        <a class="btn btn--secondary" [href]="resumeHref" download>
+          <app-icon name="download" />
           {{ t().hero.ctaResume }}
         </a>
       </div>
+
+      <app-search-demo class="hero__search" />
     </div>
 
     <div class="hero__portrait">
-      <!-- Trocar o arquivo em public/img/ não exige mudança de código.
-           width/height explícitos reservam o espaço e evitam salto de layout. -->
       <img
-        [src]="portraitSrc()"
+        src="/img/portrait.webp"
         [alt]="t().about.photoAlt"
-        width="600"
-        height="800"
+        width="933"
+        height="1105"
         fetchpriority="high"
-        decoding="sync"
       />
     </div>
   </div>

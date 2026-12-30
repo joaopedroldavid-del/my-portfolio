@@ -1,14 +1,11 @@
-<a class="skip-link" href="#content">{{ t().a11y.skipToContent }}</a>
+<a class="skip-link" [href]="path() + '#content'" (click)="focusContent($event)">{{
+  t().a11y.skipToContent
+}}</a>
 
 <app-header />
 
-<main id="content">
-  <app-hero />
-  <app-about />
-  <app-skills />
-  <app-projects />
-  <app-experience />
-  <app-contact />
+<main #content id="content" tabindex="-1">
+  <router-outlet />
 </main>
 
 <app-footer />

@@ -1,0 +1,40 @@
+@use 'mixins' as m;
+
+:host {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--sp-4);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+
+  &::before {
+    @include m.dot;
+  }
+}
+
+h2 {
+  margin-top: var(--sp-2);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--accent-display);
+}
+
+.lead {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}

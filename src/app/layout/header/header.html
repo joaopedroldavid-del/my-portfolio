@@ -1,37 +1,20 @@
-<header class="hd" [class.hd--scrolled]="scrolled()">
+<header class="hd" [class.hd--scrolled]="scrolled() || menuOpen()" [class.hd--hidden]="hidden()">
   <div class="hd__inner">
-    <a class="hd__mark" [routerLink]="'/' + locale()" aria-label="João Pedro Lourenço David">
-      <span aria-hidden="true">JP</span>
-    </a>
+    <a class="hd__mark" routerLink="/" [attr.aria-label]="t().a11y.home" (click)="closeMenu()"
+      >João Pedro</a
+    >
 
     <nav class="hd__nav" [attr.aria-label]="t().a11y.mainNav">
-      @for (id of sections; track id) {
-        <a class="hd__link" [routerLink]="'/' + locale()" [fragment]="id">{{ navLabel(id) }}</a>
-      }
+      <ng-container [ngTemplateOutlet]="sectionLinks" />
     </nav>
 
     <div class="hd__tools">
-      <div class="hd__langs" role="group" [attr.aria-label]="t().a11y.languageLabel">
-        @for (loc of locales; track loc) {
-          <a
-            class="hd__lang"
-            [class.hd__lang--on]="loc === locale()"
-            [routerLink]="'/' + loc"
-            preserveFragment
-            [attr.hreflang]="loc"
-            [attr.aria-current]="loc === locale() ? 'true' : null"
-            (click)="rememberLocale(loc)"
-            >{{ localeLabel(loc) }}</a
-          >
-        }
-      </div>
-
       <button
         type="button"
-        class="hd__theme"
+        class="hd__icon"
         (click)="toggleTheme()"
-        [attr.aria-label]="t().a11y.themeLabel + ': ' + themeLabel()"
-        [title]="t().a11y.themeLabel + ': ' + themeLabel()"
+        [attr.aria-label]="themeLabel()"
+        [title]="themeLabel()"
       >
         <!-- Três glifos distintos: sol, lua e círculo meio-a-meio. O ciclo tem
              três estados e um deles não muda a cor da tela, então o ícone é o
@@ -41,7 +24,13 @@
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="10" cy="10" r="4" />
               @for (a of [0, 45, 90, 135, 180, 225, 270, 315]; track a) {
-                <line x1="10" y1="1.5" x2="10" y2="3.5" [attr.transform]="'rotate(' + a + ' 10 10)'" />
+                <line
+                  x1="10"
+                  y1="1.5"
+                  x2="10"
+                  y2="3.5"
+                  [attr.transform]="'rotate(' + a + ' 10 10)'"
+                />
               }
             </svg>
           }
@@ -57,8 +46,76 @@
             </svg>
           }
         }
-        <span class="hd__theme-text">{{ themeLabel() }}</span>
+      </button>
+
+      @if (motion.canPause()) {
+        <button
+          type="button"
+          class="hd__icon hd__wide"
+          (click)="motion.togglePause()"
+          [attr.aria-label]="motionLabel()"
+          [title]="motionLabel()"
+        >
+          <ng-container [ngTemplateOutlet]="motionGlyph" />
+        </button>
+      }
+
+      <a class="hd__resume hd__wide" [href]="resumeHref" download>
+        <app-icon name="download" />
+        {{ t().nav.resume }}
+      </a>
+
+      <button
+        #menuButton
+        type="button"
+        class="hd__icon hd__narrow"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? t().a11y.closeMenu : t().a11y.openMenu"
+        (click)="toggleMenu()"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          @if (menuOpen()) {
+            <path d="M5 5l10 10M15 5L5 15" />
+          } @else {
+            <path d="M3 6h14M3 10h14M3 14h14" />
+          }
+        </svg>
       </button>
     </div>
   </div>
+
+  <div class="hd__menu hd__narrow" id="mobile-menu" [hidden]="!menuOpen()">
+    <nav class="hd__menu-links" [attr.aria-label]="t().a11y.mainNav">
+      <ng-container [ngTemplateOutlet]="sectionLinks" />
+    </nav>
+    <a class="hd__link" [href]="resumeHref" download>
+      <app-icon name="download" />
+      {{ t().nav.resume }}
+    </a>
+    @if (motion.canPause()) {
+      <button type="button" class="hd__link" (click)="motion.togglePause()">
+        <ng-container [ngTemplateOutlet]="motionGlyph" />
+        {{ motionLabel() }}
+      </button>
+    }
+  </div>
 </header>
+
+<ng-template #sectionLinks>
+  @for (id of sections; track id) {
+    <a class="hd__link" routerLink="/" [fragment]="id" (click)="closeMenu()">{{
+      t().nav[id]
+    }}</a>
+  }
+</ng-template>
+
+<ng-template #motionGlyph>
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    @if (motion.paused()) {
+      <path d="M7 4.5v11l8-5.5z" />
+    } @else {
+      <path d="M7.5 5v10M12.5 5v10" />
+    }
+  </svg>
+</ng-template>

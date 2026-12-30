@@ -1,6 +1,6 @@
 # Portfólio — João Pedro Lourenço David
 
-Portfólio pessoal bilíngue, construído em Angular 21 com prerender estático.
+Portfólio pessoal em inglês, construído em Angular 21 com prerender estático.
 
 Não é um template preenchido: o site é o próprio projeto de showcase, então as
 decisões técnicas abaixo são deliberadas e estão documentadas no código.
@@ -19,31 +19,19 @@ dependência do Express.
 
 O motivo é concreto: serviços que geram preview de link (LinkedIn, WhatsApp,
 Slack) em geral não executam JavaScript. Numa SPA, eles veriam apenas o
-`index.html` vazio. Com prerender, cada idioma tem um documento completo, com
+`index.html` vazio. Com prerender, cada página tem um documento completo, com
 título, descrição e Open Graph próprios.
 
-### Dois idiomas, duas rotas, sem biblioteca de i18n
+### Um idioma, na raiz
 
-`/pt` e `/en` são rotas **literais** — não um parâmetro `/:lang`. Com caminhos
-literais o crawler do prerender descobre as duas sozinho, sem precisar de
-`getPrerenderParams`.
-
-O idioma vem da URL, nunca do `localStorage`. Se o armazenamento vencesse a URL,
-mandar `/en` para alguém abriria em português — o que anularia o motivo de haver
-duas rotas.
-
-A tradução é um serviço de ~40 linhas com signals, sem dependência externa. O
-tipo do dicionário é derivado do português:
-
-```ts
-export const PT = { nav: { about: 'Sobre' } };
-export type Dict = typeof PT;
-export const EN: Dict = { nav: { about: 'About' } };  // chave faltando = erro de build
-```
+O site é só em inglês e responde em `/`. As versões antigas `/pt` e `/en`
+redirecionam para o endereço novo no `vercel.json`, inclusive nos cases, para
+que links já enviados continuem funcionando. Os textos da interface ficam em
+`src/app/core/i18n/en.ts` e o conteúdo em `src/app/core/data/`.
 
 ### Tema sem flash na primeira pintura
 
-O HTML prerenderizado é específico de idioma mas agnóstico de tema — não pode
+O HTML prerenderizado é agnóstico de tema — não pode
 conhecer o `localStorage` do visitante. E o Angular sobe depois da primeira
 pintura, então aplicar tema num `effect()` pisca sempre.
 
@@ -83,49 +71,49 @@ e Signal Forms ficaram fora (experimentais na 21), e o
 que é `@developerPreview` e que abortava com `InvalidStateError` a cada
 navegação por âncora.
 
-### Conteúdo como dado tipado com campos bilíngues
+### Conteúdo como dado tipado
 
-O esqueleto do conteúdo é único; só os campos textuais são bilíngues:
+Trajetória, projetos e cases são dados tipados, não texto solto no HTML. Datas
+são guardadas em ISO e formatadas com `Intl.DateTimeFormat` na renderização.
 
-```ts
-interface Role {
-  title: Translated;                     // traduzido
-  bullets: Translated<readonly string[]>;
-  tech: readonly string[];               // nomes próprios, neutros
-  start: YearMonth;                      // ISO, formatado por idioma na renderização
-}
-```
+### Direção visual: azul e IBM Plex
 
-Com dois arrays paralelos (`Record<Locale, Role[]>`), nada impediria as versões
-divergirem em quantidade ou ordem. Com esqueleto único isso é estruturalmente
-impossível.
-
-Datas são formatadas com `Intl.DateTimeFormat.formatToParts`, usando apenas as
-partes de mês e ano — o `format` direto em português devolveria `mai. de 2025`.
-
-### Direção visual: design system do apple.com
-
-O visual segue um design system extraído das folhas de estilo públicas do
-apple.com: fundo neutro, um único azul (`#0071e3` nos botões, `#0066cc` /
-`#2997ff` nos links), títulos grandes em peso 600, botões pill e seções em
-faixas full-bleed que alternam branco, `#f5f5f7` e preto.
+A linguagem visual e a ordem dos tópicos partem do
+[brenobrum.com](https://www.brenobrum.com), com paleta própria: o
+mesmo azul nos temas claro e escuro. São títulos grandes em peso 400 com a segunda parte
+colorida, faixas em tons suaves por empresa e projeto e um bloco de contato
+escuro. O conteúdo é próprio.
 
 Tudo passa pelos tokens de `src/styles/_tokens.scss`; os componentes só leem
-custom properties. A tipografia usa a fonte do sistema (SF nos aparelhos
-Apple, Helvetica/Arial no resto): nenhum arquivo de fonte é baixado.
+custom properties. A IBM Plex é servida do próprio domínio, com uma fonte de
+reserva de medidas equivalentes para o texto não saltar quando ela chega. O nome
+no cabeçalho usa a Caveat, manuscrita, também servida do próprio domínio. Os
+ícones são SVGs locais, sem biblioteca.
+
+### Páginas de case
+
+Cada case tem rota literal (`/work/<slug>`), HTML próprio e metadados
+próprios. O texto fica em
+`src/app/core/data/case-studies.ts`.
+
+### Animação que pode ser parada
+
+O fundo de caracteres, que abre espaço para o mouse, a busca simulada do topo e
+a onda de "How I work", que passa uma vez por visita, só rodam no navegador, com
+a seção na tela e a aba visível. Há um botão de pausa no cabeçalho. O HTML gerado
+já traz o texto final, então nada depende da animação para ser lido.
 
 ---
 
 ## Acessibilidade
 
 - Contraste WCAG AA verificado numericamente nos dois temas
-- Texto sobre o accent vem do token `--accent-on` (branco, 4,7:1 nos dois
-  temas), e o azul de texto (`--link`) é separado do azul de botão para passar
-  AA sobre fundo preto
-- `prefers-reduced-motion` desliga toda animação
+- Texto sobre o accent vem do token `--accent-on`. O
+  `--accent-display` fica em texto grande e decoração; texto pequeno usa
+  `--link`
+- `prefers-reduced-motion` desliga toda animação, e um botão pausa as contínuas
+  e os deslocamentos em hover
 - Navegação por teclado com foco visível e link para saltar a navegação
-- Âncoras de seção são neutras de idioma (`#about`, não `#sobre`), para que
-  trocar de idioma preserve a posição na página
 
 ---
 
@@ -137,5 +125,5 @@ npm run build    # build de produção com prerender
 npm test         # Vitest
 ```
 
-Instruções de deploy e os arquivos que ainda precisam ser substituídos estão em
+Instruções de deploy estão em
 [DEPLOY.md](DEPLOY.md).

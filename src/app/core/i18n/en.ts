@@ -14,9 +14,14 @@ export const EN: Dict = {
   a11y: {
     skipToContent: 'Skip to content',
     themeLabel: 'Toggle theme',
-    languageLabel: 'Language',
     mainNav: 'Main navigation',
     closeDialog: 'Close',
+    home: 'João Pedro Lourenço David, home page',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    pauseMotion: 'Pause animations',
+    resumeMotion: 'Resume animations',
+    newTab: '(opens in a new tab)',
   },
 
   theme: {
@@ -25,33 +30,33 @@ export const EN: Dict = {
     system: 'System',
   },
 
-  language: {
-    pt: 'Português',
-    en: 'English',
-    short: { pt: 'PT', en: 'EN' },
-  },
-
   nav: {
     about: 'About',
     skills: 'Stack',
     projects: 'Projects',
     experience: 'Experience',
     contact: 'Contact',
+    resume: 'Resume',
   },
 
   hero: {
-    role: 'Java Backend Developer · Full-Stack',
-    headline: 'From operations\nto code.',
+    role: 'Java Backend Developer · Full-Stack · AI Engineer',
+    availability: 'Open to opportunities',
+    headline: 'From operations',
+    headlineAccent: 'to code.',
     lead:
       'I started my career in logistics, moved into data analysis, and now build software end ' +
       'to end, from the back end to the interface.',
     location: 'São Paulo, Brazil',
     ctaExperience: 'See experience',
     ctaResume: 'Download resume',
+    searching: 'Looking through my work...',
   },
 
   about: {
-    heading: 'About',
+    label: 'About',
+    heading: 'I learned operations',
+    headingAccent: 'before code.',
     paragraphs: [
       'I did not move into tech from the outside. I started my career as a transport ' +
         'intern, learned the operation from the people running it, and drifted ' +
@@ -70,17 +75,37 @@ export const EN: Dict = {
     photoAlt: 'Portrait of João Pedro Lourenço David',
   },
 
+  numbers: {
+    label: 'In numbers',
+    heading: 'What I can',
+    headingAccent: 'measure.',
+  },
+
+  howIWork: {
+    label: 'How I work',
+    heading: 'First I understand the problem.',
+    headingAccent: 'Then I write the code.',
+  },
+
   skills: {
-    heading: 'Stack',
+    label: 'Stack',
+    heading: 'The tools',
+    headingAccent: 'of the job.',
     lead: 'What I work with day to day, grouped by where it applies.',
   },
 
   projects: {
-    heading: 'Projects',
+    label: 'Projects',
+    heading: 'What I built',
+    headingAccent: 'end to end.',
+    lead: 'An e-commerce and a weather API. Each case shows the hard part and how I solved it.',
     // TODO(joão): my draft — adjust to your voice.
     instructions: 'Pick a city and a date to look up the estimate.',
-    testButton: 'Click to test',
+    testButton: 'Try it',
     visitSite: 'Visit site',
+    readCase: 'Read the case',
+    hardPart: 'Hard part',
+    exampleCaption: 'Example from the API documentation',
     modal: {
       cityLabel: 'City',
       dateLabel: 'Date',
@@ -95,11 +120,28 @@ export const EN: Dict = {
     },
   },
 
+  caseStudy: {
+    back: 'Back to projects',
+    role: 'Role',
+    period: 'Period',
+    tech: 'Technologies',
+    problem: 'The problem',
+    built: 'What I built',
+    hardPart: 'The hard part',
+    status: 'Current status',
+    next: 'Next case',
+    viewRepo: 'View code',
+    screens: 'Project screens',
+  },
+
   experience: {
-    heading: 'Experience',
-    current: 'Current',
+    label: 'Experience',
+    heading: 'From intern',
+    headingAccent: 'to developer.',
+    lead: 'I joined the transport team in 2022, became a data analyst and now build the software.',
     presentLabel: 'present',
     otherWork: 'Side work',
+    howIBuilt: 'How I built it',
   },
 
   education: {
@@ -112,9 +154,14 @@ export const EN: Dict = {
   },
 
   contact: {
-    heading: 'Contact',
+    label: 'Contact',
+    heading: 'Shall we',
+    headingAccent: 'talk?',
     lead: 'Open to conversations about opportunities and projects.',
+    timezone: 'UTC−3',
     emailLabel: 'Email',
+    copyEmail: 'Copy email',
+    emailCopied: 'Email copied',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     resumeLabel: 'Resume (PDF)',

@@ -16,9 +16,14 @@ export const PT = {
   a11y: {
     skipToContent: 'Ir para o conteúdo',
     themeLabel: 'Alternar tema',
-    languageLabel: 'Idioma',
     mainNav: 'Navegação principal',
     closeDialog: 'Fechar',
+    home: 'João Pedro Lourenço David, página inicial',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
+    pauseMotion: 'Pausar animações',
+    resumeMotion: 'Retomar animações',
+    newTab: '(abre em nova aba)',
   },
 
   theme: {
@@ -27,33 +32,33 @@ export const PT = {
     system: 'Sistema',
   },
 
-  language: {
-    pt: 'Português',
-    en: 'English',
-    short: { pt: 'PT', en: 'EN' },
-  },
-
   nav: {
     about: 'Sobre',
     skills: 'Tecnologias',
     projects: 'Projetos',
     experience: 'Trajetória',
     contact: 'Contato',
+    resume: 'Currículo',
   },
 
   hero: {
-    role: 'Desenvolvedor Backend Java · Full-Stack',
-    headline: 'Da operação\nao código.',
+    role: 'Desenvolvedor Backend Java · Full-Stack · AI Engineer',
+    availability: 'Aberto a oportunidades',
+    headline: 'Da operação',
+    headlineAccent: 'ao código.',
     lead:
       'Entrei no mercado de trabalho pela logística, virei analista de dados e hoje desenvolvo ' +
       'software de ponta a ponta, do back-end à interface.',
     location: 'São Paulo, SP',
     ctaExperience: 'Ver trajetória',
     ctaResume: 'Baixar currículo',
+    searching: 'Procurando no meu trabalho...',
   },
 
   about: {
-    heading: 'Sobre',
+    label: 'Sobre',
+    heading: 'Aprendi a operação',
+    headingAccent: 'antes do código.',
     paragraphs: [
       'Não migrei para tecnologia de fora para dentro. Entrei no mercado de trabalho como ' +
         'estagiário de transportes, aprendi a operação pelo lado de quem a executa, ' +
@@ -73,17 +78,37 @@ export const PT = {
     photoAlt: 'Retrato de João Pedro Lourenço David',
   },
 
+  numbers: {
+    label: 'Em números',
+    heading: 'O que dá para',
+    headingAccent: 'medir.',
+  },
+
+  howIWork: {
+    label: 'Como trabalho',
+    heading: 'Primeiro entendo o problema.',
+    headingAccent: 'Depois escrevo o código.',
+  },
+
   skills: {
-    heading: 'Tecnologias',
+    label: 'Tecnologias',
+    heading: 'As ferramentas',
+    headingAccent: 'do trabalho.',
     lead: 'O que uso no dia a dia, agrupado por onde atua.',
   },
 
   projects: {
-    heading: 'Projetos',
+    label: 'Projetos',
+    heading: 'O que construí',
+    headingAccent: 'do início ao fim.',
+    lead: 'Um e-commerce e uma API de clima. Cada case mostra a parte difícil e como resolvi.',
     // TODO(joão): rascunho meu — ajusta pra sua voz.
     instructions: 'Escolha uma cidade e uma data para consultar a estimativa.',
-    testButton: 'Clique para testar',
+    testButton: 'Testar',
     visitSite: 'Visitar site',
+    readCase: 'Ler o case',
+    hardPart: 'Parte difícil',
+    exampleCaption: 'Exemplo da documentação da API',
     modal: {
       cityLabel: 'Cidade',
       dateLabel: 'Data',
@@ -98,11 +123,28 @@ export const PT = {
     },
   },
 
+  caseStudy: {
+    back: 'Voltar aos projetos',
+    role: 'Papel',
+    period: 'Período',
+    tech: 'Tecnologias',
+    problem: 'O problema',
+    built: 'O que construí',
+    hardPart: 'A parte difícil',
+    status: 'Situação atual',
+    next: 'Próximo case',
+    viewRepo: 'Ver código',
+    screens: 'Telas do projeto',
+  },
+
   experience: {
-    heading: 'Trajetória',
-    current: 'Atual',
+    label: 'Trajetória',
+    heading: 'De estagiário',
+    headingAccent: 'a desenvolvedor.',
+    lead: 'Entrei na equipe de transportes em 2022, virei analista de dados e hoje construo o software.',
     presentLabel: 'atual',
     otherWork: 'Projetos paralelos',
+    howIBuilt: 'Como construí',
   },
 
   education: {
@@ -115,9 +157,14 @@ export const PT = {
   },
 
   contact: {
-    heading: 'Contato',
+    label: 'Contato',
+    heading: 'Vamos',
+    headingAccent: 'conversar?',
     lead: 'Aberto a conversar sobre oportunidades e projetos.',
+    timezone: 'UTC−3',
     emailLabel: 'E-mail',
+    copyEmail: 'Copiar e-mail',
+    emailCopied: 'E-mail copiado',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     resumeLabel: 'Currículo em PDF',

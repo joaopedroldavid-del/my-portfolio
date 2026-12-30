@@ -1,0 +1,5 @@
+@if (logo(); as logo) {
+  <img [src]="logo.src" alt="" [attr.width]="logo.width" [attr.height]="logo.height" />
+} @else if (icon(); as icon) {
+  <app-icon [name]="icon" />
+}

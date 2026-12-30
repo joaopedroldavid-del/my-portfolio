@@ -1,195 +1,122 @@
 @use 'mixins' as m;
 
 .xp {
-  @include m.tile;
+  padding-block: var(--section-y);
 }
 
-.xp__grid {
+.xp__inner {
   @include m.container;
   display: grid;
-  justify-items: center;
-  gap: var(--sp-12);
-}
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
 
-.xp__heading {
-  @include m.section-title;
-}
-
-.xp__body {
-  width: 100%;
-  max-width: 46rem;
-}
-
-// ── Empresa ──────────────────────────────────────────────────────────────────
-
-.xp__org-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-4);
-  padding-bottom: var(--sp-4);
-  border-bottom: 1px solid var(--border);
-}
-
-.xp__company {
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: 600;
-  line-height: var(--leading-snug);
-  letter-spacing: 0.007em;
-}
-
-.xp__org-range,
-.xp__range {
-  @include m.label;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-// ── Cargos: a linha vertical que amarra a progressão ─────────────────────────
-
-.xp__roles {
-  position: relative;
-  margin-top: var(--sp-8);
-  padding-left: var(--sp-6);
-
-  // O fio da timeline. Só existe a partir de dois cargos, mas manter sempre
-  // simplifica e não incomoda com um.
-  &::before {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 0.55rem;
-    bottom: 0.55rem;
-    width: 1px;
-    background: var(--border);
+  app-section-heading {
+    margin-bottom: var(--sp-6);
   }
+}
+
+.xp__band {
+  @include m.tone-band;
+  padding-block: var(--sp-8);
+
+  @include m.bp(lg) {
+    padding-block: var(--sp-10);
+  }
+}
+
+.xp__band--main {
+  --tone-reach: 22rem;
+}
+
+.xp__org {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+
+  h3,
+  h4 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.03em;
+  }
+}
+
+.xp__quiet {
+  color: var(--muted);
+  font-size: var(--text-sm);
 }
 
 .xp__role {
-  position: relative;
+  display: grid;
+  gap: var(--sp-6);
 
-  // O marcador de cada cargo, sobre o fio.
-  &::before {
-    content: '';
-    position: absolute;
-    left: calc(var(--sp-6) * -1);
-    top: 0.5rem;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1px solid var(--muted);
-  }
-
-  // O cargo atual recebe o accent e marca onde a progressão chegou.
-  &:first-child::before {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  + .xp__role {
-    margin-top: var(--sp-12);
+  @include m.bp(lg) {
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: var(--sp-16);
   }
 }
 
-.xp__role-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-1) var(--sp-4);
+.xp__roles > .xp__role {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--border);
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: var(--leading-snug);
+  }
 }
 
-.xp__title {
-  font-size: var(--text-body);
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
+.xp__dates {
+  @include m.tag;
+  margin-top: var(--sp-3);
+  background: var(--fill-quiet);
 }
 
-.xp__now {
-  @include m.label;
+.xp__dates--now {
+  background: var(--accent-soft);
   color: var(--link);
+
+  &::before {
+    @include m.dot;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-display) 22%, transparent);
+  }
 }
 
 .xp__bullets {
-  margin-top: var(--sp-3);
-  display: grid;
-  gap: var(--sp-2);
+  @include m.bullet-list;
 
-  li {
-    color: var(--muted);
-    font-size: var(--text-body);
-    padding-left: var(--sp-4);
-    position: relative;
-
-    // Marcador discreto — um traço, não um bullet redondo.
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.7em;
-      width: 6px;
-      height: 1px;
-      background: var(--border);
-    }
+  strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 }
 
 .xp__tech {
-  margin-top: var(--sp-4);
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
-
-  li {
-    @include m.label;
-    font-weight: 400;
-    color: var(--ink);
-    background: var(--fill-quiet);
-    border-radius: var(--radius-pill);
-    padding: var(--sp-1) var(--sp-3);
-  }
+  margin-top: var(--sp-6);
 }
-
-// ── Outros trabalhos ─────────────────────────────────────────────────────────
 
 .xp__other {
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: 600;
-  line-height: var(--leading-snug);
-  margin-top: var(--sp-20);
-  padding-bottom: var(--sp-4);
-  border-bottom: 1px solid var(--border);
-}
-
-.xp__side {
   margin-top: var(--sp-8);
+  font-size: var(--text-h3);
 }
 
-.xp__side-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-2) var(--sp-3);
+.xp__side-title {
+  margin-top: var(--sp-4);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: var(--leading-snug);
 }
 
-.xp__side-org {
-  color: var(--muted);
-  font-size: var(--text-sm);
-
-  &::before {
-    content: '·';
-    margin-right: var(--sp-3);
-    color: var(--border);
-  }
+.xp__site {
+  margin-top: var(--sp-2);
 }
 
-// Empurra o intervalo para a direita na mesma linha.
-.xp__side-head .xp__range {
-  margin-left: auto;
+.xp__case {
+  margin-top: var(--sp-3);
 }

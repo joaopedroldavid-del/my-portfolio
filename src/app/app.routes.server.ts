@@ -1,5 +1,12 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+import { CASE_STUDIES } from './core/data/case-studies';
+
+const caseStudyRoutes: ServerRoute[] = CASE_STUDIES.map(({ slug }) => ({
+  path: `work/${slug}`,
+  renderMode: RenderMode.Prerender,
+}));
+
 /**
  * Modo de renderização por rota.
  *
@@ -9,8 +16,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  */
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
-  { path: 'pt', renderMode: RenderMode.Prerender },
-  { path: 'en', renderMode: RenderMode.Prerender },
+  ...caseStudyRoutes,
   // Rotas desconhecidas não podem ser enumeradas em build time. `Client` entrega
   // a casca e monta o 404 no browser — é o que dispensa `getPrerenderParams`.
   { path: '**', renderMode: RenderMode.Client },

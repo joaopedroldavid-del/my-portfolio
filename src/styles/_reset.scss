@@ -14,12 +14,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  // O scroll suave por âncora fica aqui, mas só para quem aceita movimento.
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-behavior: smooth;
-  }
-  // Compensa o header fixo ao pular para uma seção via #ancora.
-  scroll-padding-top: 5rem;
 }
 
 body {

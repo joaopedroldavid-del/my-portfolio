@@ -1,4 +1,5 @@
 import { LANG_TAG, Locale } from '../i18n/locale.model';
+import { BrandMark } from './logos';
 
 /**
  * Texto que existe nos dois idiomas.
@@ -10,6 +11,8 @@ import { LANG_TAG, Locale } from '../i18n/locale.model';
  * duplicar os arrays — e esquecer uma tradução é erro de compilação.
  */
 export type Translated<T = string> = Record<Locale, T>;
+
+export type Tone = 'orange' | 'violet' | 'blue';
 
 /** Mês em ISO parcial: 'AAAA-MM'. Formatado por idioma só na renderização. */
 export type YearMonth = `${number}-${string}`;
@@ -29,8 +32,11 @@ export interface Role {
 export interface Organization {
   /** Nome da empresa — nome próprio, não se traduz. */
   name: string;
+  mark: BrandMark;
+  tone: Tone;
   /** Cargos na empresa, do mais recente ao mais antigo. */
   roles: readonly Role[];
+  caseSlug?: string;
 }
 
 export interface SkillGroup {

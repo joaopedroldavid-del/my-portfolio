@@ -1,12 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { CONTACT } from '../../core/data/contact';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { CodeBackdrop } from '../../shared/code-backdrop/code-backdrop';
+import { Icon } from '../../shared/icon/icon';
 import { Reveal } from '../../shared/reveal/reveal';
+import { SectionHeading } from '../../shared/section-heading/section-heading';
+
+const COPIED_FEEDBACK_MS = 2000;
+const PROTOCOL = /^https:\/\/(www\.)?/;
+const ADDRESS_BREAK = /(?=@)|(?<=\/)(?=[^/]*$)/;
 
 @Component({
   selector: 'app-contact',
-  imports: [Reveal],
+  imports: [CodeBackdrop, Icon, Reveal, SectionHeading],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,73 +27,37 @@ import { Reveal } from '../../shared/reveal/reveal';
 export class Contact {
   private readonly i18n = inject(I18nService);
   protected readonly t = this.i18n.t;
-  protected readonly locale = this.i18n.locale;
   protected readonly contact = CONTACT;
+  protected readonly emailParts = this.addressParts(CONTACT.email);
+  protected readonly linkedinParts = this.addressParts(CONTACT.linkedin);
+  protected readonly githubParts = this.addressParts(CONTACT.github);
 
-  protected readonly resumeHref = computed(() => CONTACT.resume[this.locale()]);
-  protected readonly mailto = computed(() => `mailto:${CONTACT.email}`);
+  protected readonly resumeHref = CONTACT.resume;
+  protected readonly copied = signal(false);
 
-  /** Rastreia se o email foi copiado recentemente — usado para feedback visual. */
-  protected readonly justCopied = signal(false);
+  private timer: ReturnType<typeof setTimeout> | null = null;
 
-  private timeoutId: ReturnType<typeof setTimeout> | null = null;
-
-  /**
-   * Copia o e-mail para o clipboard e mostra feedback visual.
-   *
-   * O feedback dura 2 segundos, depois volta ao estado inicial.
-   * Se o usuário clicar novamente durante o feedback, o timeout é resetado.
-   */
-  protected copyToClipboard(email: string): void {
-    if (!navigator.clipboard) {
-      // Fallback para navegadores antigos
-      this.fallbackCopy(email);
-      return;
-    }
-
-    navigator.clipboard
-      .writeText(email)
-      .then(() => {
-        this.justCopied.set(true);
-
-        // Reset o timeout anterior se existir
-        if (this.timeoutId) clearTimeout(this.timeoutId);
-
-        // Reseta o estado após 2 segundos
-        this.timeoutId = setTimeout(() => {
-          this.justCopied.set(false);
-          this.timeoutId = null;
-        }, 2000);
-      })
-      .catch(() => {
-        // Se falhar (raro em navegadores modernos), tenta fallback
-        this.fallbackCopy(email);
-      });
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.clearTimer());
   }
 
-  /**
-   * Fallback para copiar via `execCommand` (navegadores antigos ou contexto inseguro).
-   * Usa um textarea temporário, fora do viewport.
-   */
-  private fallbackCopy(text: string): void {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.left = '-9999px';
-    document.body.appendChild(textarea);
-
+  protected async copyEmail(): Promise<void> {
     try {
-      textarea.select();
-      document.execCommand('copy');
-      this.justCopied.set(true);
-
-      if (this.timeoutId) clearTimeout(this.timeoutId);
-      this.timeoutId = setTimeout(() => {
-        this.justCopied.set(false);
-        this.timeoutId = null;
-      }, 2000);
-    } finally {
-      document.body.removeChild(textarea);
+      await navigator.clipboard.writeText(CONTACT.email);
+    } catch {
+      return;
     }
+    this.copied.set(true);
+    this.clearTimer();
+    this.timer = setTimeout(() => this.copied.set(false), COPIED_FEEDBACK_MS);
+  }
+
+  private addressParts(address: string): string[] {
+    return address.replace(PROTOCOL, '').split(ADDRESS_BREAK);
+  }
+
+  private clearTimer(): void {
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
   }
 }

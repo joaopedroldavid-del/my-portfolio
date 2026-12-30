@@ -24,41 +24,76 @@ $breakpoints: (
 }
 
 // Container centralizado com as gutters do sistema.
-@mixin container {
-  width: 100%;
-  max-width: var(--max-w);
+@mixin container($max: var(--max-w)) {
+  width: min(100% - 2 * var(--gutter), #{$max});
   margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-@mixin tile($background: var(--bg)) {
-  background-color: $background;
-  padding-block: var(--section-y);
-}
-
-@mixin section-title {
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: var(--tracking-h2);
-  text-align: center;
-  color: var(--ink);
 }
 
 @mixin label {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
+  font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.33;
-  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+}
+
+@mixin tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+@mixin dot {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-display);
+}
+
+@mixin glow-card {
+  background: linear-gradient(160deg, var(--glow), transparent 55%);
+}
+
+@mixin tone-band {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--gutter);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--tone) 9%, transparent),
+    transparent var(--tone-reach, 65%)
+  );
+}
+
+@mixin bullet-list {
+  display: grid;
+  gap: var(--sp-3);
+
+  li {
+    position: relative;
+    padding-left: var(--sp-6);
+    color: var(--muted);
+
+    &::before {
+      @include dot;
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+    }
+  }
 }
 
 // Anel de foco consistente e visível nos dois temas.
 @mixin focus-ring {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 // Envolve movimento que deve ser respeitado pela preferência do usuário.

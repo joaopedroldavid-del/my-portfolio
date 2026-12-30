@@ -1,0 +1,43 @@
+<div class="box">
+  <svg class="spark" viewBox="0 0 24 24">
+    <path
+      d="M12 3l1.9 5.6a2.4 2.4 0 0 0 1.5 1.5L21 12l-5.6 1.9a2.4 2.4 0 0 0-1.5 1.5L12 21l-1.9-5.6a2.4 2.4 0 0 0-1.5-1.5L3 12l5.6-1.9a2.4 2.4 0 0 0 1.5-1.5z"
+    />
+  </svg>
+  <span class="query">{{ query() }}<span class="caret"></span></span>
+  <span class="send">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+  </span>
+</div>
+
+<div
+  class="results"
+  [class.animated]="animated()"
+  [class.searching]="state().phase === 'searching'"
+>
+  <p class="status">{{ status() }}</p>
+
+  <div class="group" [class.active]="!answered()">
+    @for (row of [0, 1, 2]; track row) {
+      <div class="row">
+        <span class="mark"></span>
+        <span class="placeholder"></span>
+      </div>
+    }
+  </div>
+
+  @for (scenario of scenarios; track scenario.id) {
+    <div class="group" [class.active]="answered() && $index === state().scenario">
+      @for (result of scenario.results; track result.tag) {
+        <div class="row">
+          <span class="mark"><app-icon [name]="result.icon" /></span>
+          <span class="text">
+            <strong>{{ result.title[locale()] }}</strong>
+            <span>{{ result.text[locale()] }}</span>
+          </span>
+          <span class="tag">{{ result.tag }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

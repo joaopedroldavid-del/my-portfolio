@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { I18nService } from '../../core/i18n/i18n.service';
+import { PageMetaService } from '../../core/seo/page-meta.service';
 
 @Component({
   selector: 'app-not-found',
@@ -11,7 +12,10 @@ import { I18nService } from '../../core/i18n/i18n.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFound {
-  private readonly i18n = inject(I18nService);
-  protected readonly t = this.i18n.t;
-  protected readonly locale = this.i18n.locale;
+  protected readonly t = inject(I18nService).t;
+
+  constructor() {
+    const { title, lead } = this.t().notFound;
+    inject(PageMetaService).describeNotFound(title, lead);
+  }
 }

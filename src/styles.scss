@@ -1,8 +1,9 @@
 
 // ============================================================================
-// Folha global. Ordem importa: tokens -> reset -> base.
+// Folha global. Ordem importa: fontes -> tokens -> reset -> base.
 // ============================================================================
 
+@use 'fonts';
 @use 'tokens';
 @use 'reset';
 @use 'mixins' as m;
@@ -13,8 +14,19 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
-  letter-spacing: var(--tracking-body);
   font-weight: 400;
+}
+
+@include m.motion-safe {
+  :root:not(.motion-paused) {
+    --lift: 1;
+  }
+}
+
+html.smooth-anchors {
+  @include m.motion-safe {
+    scroll-behavior: smooth;
+  }
 }
 
 // A transição de cor do tema só é habilitada depois que o app monta e marca
@@ -44,6 +56,11 @@ html.theme-ready body {
   outline: none;
 }
 
+main:focus,
+section:focus {
+  outline: none;
+}
+
 // Link para saltar a navegação — visível somente ao receber foco.
 .skip-link {
   position: absolute;
@@ -65,23 +82,29 @@ html.theme-ready body {
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-width: 70px;
-  padding: 12px 22px;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-6);
   border-radius: var(--radius-pill);
-  font-size: var(--text-body);
-  line-height: 1.18;
-  letter-spacing: var(--tracking-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+
   @include m.motion-safe {
-    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
   }
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: linear-gradient(var(--btn-sheen), transparent 60%) var(--accent);
   color: var(--accent-on);
+  box-shadow:
+    var(--btn-relief),
+    var(--shadow);
 
   &:hover:not(:disabled) {
-    background: var(--accent-hover);
+    background-color: var(--accent-hover);
   }
 
   &:disabled {
@@ -91,41 +114,44 @@ html.theme-ready body {
 }
 
 .btn--secondary {
-  color: var(--link);
-  box-shadow: inset 0 0 0 1px var(--link);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
 
   &:hover {
-    background: var(--accent-hover);
-    color: var(--accent-on);
-    box-shadow: inset 0 0 0 1px var(--accent-hover);
+    border-color: var(--accent);
   }
 }
 
 .link-more {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  gap: var(--sp-1);
   color: var(--link);
-  font-size: var(--text-body);
-  line-height: 1.18;
-
-  &::after {
-    content: '\00a0\203a';
-    content: '\00a0\203a' / '';
-  }
+  font-size: var(--text-sm);
+  font-weight: 600;
 
   &:hover {
     text-decoration: underline;
   }
 }
 
-.arrow-external::after {
-  content: '\2197';
-  content: '\2197' / '';
+@each $tone in 'orange', 'violet', 'blue' {
+  [data-tone='#{$tone}'] {
+    --tone: var(--tone-#{$tone});
+  }
 }
 
-.arrow-download::after {
-  content: '\2193';
-  content: '\2193' / '';
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tile-dark {
@@ -149,6 +175,6 @@ html.theme-ready body {
 
   .js [data-reveal]:not(.is-revealed) {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
 }
