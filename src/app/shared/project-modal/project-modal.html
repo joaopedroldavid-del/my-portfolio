@@ -67,6 +67,9 @@
               {{ t().projects.modal.errorGeneric }}
             }
           }
+          <a class="link-more" [routerLink]="'/work/' + project().id">{{
+            t().projects.readCase
+          }}</a>
         </p>
       }
 
