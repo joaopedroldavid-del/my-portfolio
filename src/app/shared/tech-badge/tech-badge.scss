@@ -1,0 +1,61 @@
+@use 'mixins' as m;
+
+:host {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sp-1) 10px var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+:host(.large) {
+  gap: var(--sp-3);
+  min-height: 48px;
+  padding: 0 var(--sp-4) 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  font-size: 1rem;
+
+  @include m.motion-safe {
+    transition:
+      translate var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+}
+
+@media (hover: hover) {
+  :host(.large:hover) {
+    translate: 0 calc(-2px * var(--lift));
+    box-shadow: var(--shadow);
+  }
+}
+
+svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  filter: var(--brand-icon-filter);
+}
+
+svg:has([href$='#javascript']) {
+  filter: none;
+}
+
+:host(.large) svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@include m.bp(md) {
+  :host(.large) {
+    min-height: 56px;
+    padding: 0 20px 0 14px;
+    font-size: 1.125rem;
+  }
+}
