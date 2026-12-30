@@ -17,18 +17,11 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     id: 'languages',
     label: { pt: 'Linguagens', en: 'Languages' },
-    items: [
-      'Java',
-      'Python',
-      'TypeScript',
-      'JavaScript',
-      'SQL',
-      'Go',
-    ],
+    items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'Go'],
   },
   {
     id: 'backend',
-    label: { pt: 'Backend', en: 'Backend' },
+    label: { pt: 'Backend & segurança', en: 'Backend & Security' },
     items: [
       'Spring Boot',
       'Spring Data JPA',
@@ -42,11 +35,12 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'Flask',
       'SQLAlchemy',
       'Pydantic',
+      'Keycloak',
     ],
   },
   {
     id: 'frontend',
-    label: { pt: 'Frontend', en: 'Frontend' },
+    label: { pt: 'Frontend & testes', en: 'Frontend & Testing' },
     items: [
       'Angular',
       'React',
@@ -54,30 +48,6 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       'Native Federation',
       'HTML',
       'CSS',
-    ],
-  },
-  {
-    id: 'databases',
-    label: { pt: 'Bancos de dados', en: 'Databases' },
-    items: [
-      'Oracle',
-      'PostgreSQL',
-      'Supabase',
-      'Snowflake',
-      'Redis',
-    ],
-  },
-  {
-    id: 'security',
-    label: { pt: 'Segurança', en: 'Security' },
-    items: [
-      'Keycloak',
-    ],
-  },
-  {
-    id: 'testing',
-    label: { pt: 'Testes', en: 'Testing' },
-    items: [
       'Pytest',
       'Vitest',
       'Playwright',
@@ -85,8 +55,13 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
   {
     id: 'data',
-    label: { pt: 'Dados & BI', en: 'Data & BI' },
+    label: { pt: 'Dados', en: 'Data' },
     items: [
+      'Oracle',
+      'PostgreSQL',
+      'Supabase',
+      'Snowflake',
+      'Redis',
       'Pandas',
       'Power BI',
       'Excel',
@@ -96,23 +71,11 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     id: 'ai',
     label: { pt: 'IA', en: 'AI' },
-    items: [
-      'LangChain',
-      'Claude Code',
-      'Codex',
-      'Cursor',
-    ],
+    items: ['LangChain', 'Claude Code', 'Codex', 'Cursor'],
   },
   {
     id: 'tools',
     label: { pt: 'Ferramentas & métodos', en: 'Tools & Methods' },
-    items: [
-      'Git',
-      'GitHub',
-      'GitLab',
-      'Vercel',
-      'Scrum',
-      'Kanban',
-    ],
+    items: ['Git', 'GitHub', 'GitLab', 'Vercel', 'Scrum', 'Kanban'],
   },
 ];
