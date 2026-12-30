@@ -1,48 +1,103 @@
-<section class="pj" id="projects">
-  <div class="pj__grid">
-    <h2 class="pj__heading" appReveal>{{ t().projects.heading }}</h2>
+<section class="pj" id="projects" tabindex="-1">
+  <div class="pj__inner">
+    <app-section-heading
+      appReveal
+      [label]="t().projects.label"
+      [heading]="t().projects.heading"
+      [accent]="t().projects.headingAccent"
+      [lead]="t().projects.lead"
+    />
 
-    <div class="pj__body">
-      <div class="pj__list">
-        @for (project of projects; track project.id) {
-          <article class="pj__card" appReveal [appRevealDelay]="$index * 90">
-            <h3 class="pj__name">{{ project.name }}</h3>
-            <p class="pj__description">{{ project.description[locale()] }}</p>
+    <div class="pj__list">
+      @for (card of layout.bands; track card.study.slug) {
+        <article class="pj__band" [attr.data-tone]="card.project.tone" appReveal>
+          <div class="pj__text">
+            <div class="pj__title">
+              <app-brand-mark class="pj__logo" [mark]="card.project.mark" />
+              <h3>{{ card.project.name }}</h3>
+            </div>
+            <p class="pj__description">{{ card.project.description[locale()] }}</p>
+
+            <p class="pj__hard">
+              <span>{{ t().projects.hardPart }}</span>
+              {{ card.study.hardPart.title[locale()] }}
+            </p>
 
             <ul class="pj__tech">
-              @for (tech of project.tech; track tech) {
-                <li>{{ tech }}</li>
+              @for (tech of card.project.tech; track tech) {
+                <li><app-tech-badge [name]="tech" /></li>
               }
             </ul>
 
-            @if (project.cities?.length) {
-              <button
-                #testBtn
-                type="button"
-                class="pj__overlay"
-                [attr.aria-label]="t().projects.testButton + ' — ' + project.name"
-                (click)="open(project, testBtn)"
-              >
-                <span class="pj__overlay-label">{{ t().projects.testButton }}</span>
-              </button>
-            } @else if (project.siteUrl) {
-              <a
-                class="pj__overlay"
-                [href]="project.siteUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                [attr.aria-label]="t().projects.visitSite + ' — ' + project.name"
-              >
-                <span class="pj__overlay-label arrow-external">{{ t().projects.visitSite }}</span>
+            <div class="pj__actions">
+              <a class="btn btn--primary" [routerLink]="'/work/' + card.study.slug">
+                {{ t().projects.readCase
+                }}<span class="visually-hidden">: {{ card.project.name }}</span>
               </a>
+              @if (card.project.cities?.length) {
+                <ng-container
+                  [ngTemplateOutlet]="demo"
+                  [ngTemplateOutletContext]="{ $implicit: card.project }"
+                />
+              } @else if (card.project.siteUrl) {
+                <a
+                  class="btn btn--secondary"
+                  [href]="card.project.siteUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t().projects.visitSite
+                  }}<span class="visually-hidden"
+                    >: {{ card.project.name }} {{ t().a11y.newTab }}</span
+                  >
+                  <app-icon name="arrow-up-right" />
+                </a>
+              }
+            </div>
+          </div>
+
+          @if (card.project.phoneScreens; as screens) {
+            <div class="pj__screens">
+              @for (screen of screens; track screen.src) {
+                <img
+                  [src]="screen.src"
+                  [alt]="screen.alt[locale()]"
+                  width="480"
+                  height="800"
+                  loading="lazy"
+                />
+              }
+            </div>
+          } @else if (card.project.example; as example) {
+            <app-api-example [example]="example" />
+          }
+        </article>
+      }
+    </div>
+
+    @if (layout.grid.length) {
+      <div class="pj__grid">
+        @for (card of layout.grid; track card.study.slug) {
+          <app-project-card [project]="card.project" appReveal>
+            @if (card.project.cities?.length) {
+              <ng-container
+                [ngTemplateOutlet]="demo"
+                [ngTemplateOutletContext]="{ $implicit: card.project }"
+              />
             }
-          </article>
+          </app-project-card>
         }
       </div>
-    </div>
+    }
   </div>
 
   @if (activeProject(); as project) {
     <app-project-modal [project]="project" (closed)="close()" />
   }
 </section>
+
+<ng-template #demo let-project>
+  <button #testBtn type="button" class="btn btn--secondary" (click)="open(project, testBtn)">
+    {{ t().projects.testButton }}<span class="visually-hidden">: {{ project.name }}</span>
+  </button>
+</ng-template>
