@@ -1,76 +1,104 @@
-<section class="xp" id="experience">
-  <div class="xp__grid">
-    <h2 class="xp__heading" appReveal>{{ t().experience.heading }}</h2>
+<section class="xp" id="experience" tabindex="-1">
+  <div class="xp__inner">
+    <app-section-heading
+      appReveal
+      [label]="t().experience.label"
+      [heading]="t().experience.heading"
+      [accent]="t().experience.headingAccent"
+      [lead]="t().experience.lead"
+    />
 
-    <div class="xp__body">
-      @for (org of main; track org.name) {
-        <article class="xp__org">
-          <header class="xp__org-head" appReveal>
-            <h3 class="xp__company">{{ org.name }}</h3>
-            <p class="xp__org-range">{{ orgRange(org) }}</p>
-          </header>
+    @for (org of main; track org.name) {
+      <article class="xp__band xp__band--main" [attr.data-tone]="org.tone" appReveal>
+        <header class="xp__org">
+          <app-brand-mark [mark]="org.mark" />
+          <div>
+            <h3>{{ org.name }}</h3>
+            <p class="xp__quiet">{{ orgRange(org) }}</p>
+          </div>
+        </header>
 
-          <!-- Cargos aninhados na empresa: é a progressão que a página vende,
-               então ela precisa ser lida como uma sequência, não como itens
-               soltos. -->
-          <ol class="xp__roles">
-            @for (role of org.roles; track role.start) {
-              <li class="xp__role" appReveal [appRevealDelay]="$index * 90">
-                <div class="xp__role-head">
-                  <h4 class="xp__title">
-                    {{ role.title[locale()] }}
-                    @if (isCurrent(role)) {
-                      <span class="xp__now">{{ t().experience.current }}</span>
-                    }
-                  </h4>
-                  <p class="xp__range">{{ range(role) }}</p>
-                </div>
-
-                <ul class="xp__bullets">
-                  @for (bullet of role.bullets[locale()]; track $index) {
-                    <li>{{ bullet }}</li>
-                  }
-                </ul>
-
-                <ul class="xp__tech">
-                  @for (tech of role.tech; track tech) {
-                    <li>{{ tech }}</li>
-                  }
-                </ul>
-              </li>
-            }
-          </ol>
-        </article>
-      }
-
-      <h3 class="xp__other" appReveal>{{ t().experience.otherWork }}</h3>
-
-      @for (org of side; track org.name) {
-        <article class="xp__side" appReveal [appRevealDelay]="$index * 90">
+        <ol class="xp__roles">
           @for (role of org.roles; track role.start) {
-            <div class="xp__side-head">
-              <h4 class="xp__title">
-                {{ role.title[locale()] }}
-                @if (isCurrent(role)) {
-                  <span class="xp__now">{{ t().experience.current }}</span>
-                }
-              </h4>
-              <p class="xp__side-org">{{ org.name }}</p>
-              <p class="xp__range">{{ range(role) }}</p>
-            </div>
-            <ul class="xp__bullets">
-              @for (bullet of role.bullets[locale()]; track $index) {
-                <li>{{ bullet }}</li>
-              }
-            </ul>
-            <ul class="xp__tech">
-              @for (tech of role.tech; track tech) {
-                <li>{{ tech }}</li>
-              }
-            </ul>
+            <li class="xp__role">
+              <div>
+                <h4>{{ role.title[locale()] }}</h4>
+                <ng-container
+                  [ngTemplateOutlet]="dates"
+                  [ngTemplateOutletContext]="{ $implicit: role }"
+                />
+              </div>
+              <ng-container
+                [ngTemplateOutlet]="details"
+                [ngTemplateOutletContext]="{ $implicit: role }"
+              />
+            </li>
           }
+        </ol>
+      </article>
+    }
+
+    <h3 class="xp__other" appReveal>{{ t().experience.otherWork }}</h3>
+
+    @for (item of side; track item.org.name) {
+      @let org = item.org;
+      @for (role of org.roles; track role.start) {
+        <article class="xp__band xp__role" [attr.data-tone]="org.tone" appReveal>
+          <div>
+            <div class="xp__org">
+              <app-brand-mark [mark]="org.mark" />
+              <h4>{{ org.name }}</h4>
+            </div>
+            @if (item.site; as site) {
+              <a class="link-more xp__site" [href]="site" target="_blank" rel="noopener noreferrer">
+                {{ domainOf(site) }}<span class="visually-hidden"> {{ t().a11y.newTab }}</span>
+                <app-icon name="arrow-up-right" />
+              </a>
+            }
+            <p class="xp__side-title">{{ role.title[locale()] }}</p>
+            <ng-container
+              [ngTemplateOutlet]="dates"
+              [ngTemplateOutletContext]="{ $implicit: role }"
+            />
+          </div>
+          <ng-container
+            [ngTemplateOutlet]="details"
+            [ngTemplateOutletContext]="{ $implicit: role, caseSlug: org.caseSlug }"
+          />
         </article>
       }
-    </div>
+    }
   </div>
 </section>
+
+<ng-template #dates let-role>
+  <p class="xp__dates" [class.xp__dates--now]="isCurrent(role)">{{ range(role) }}</p>
+</ng-template>
+
+<ng-template #details let-role let-caseSlug="caseSlug">
+  <div class="xp__details">
+    <ul class="xp__bullets">
+      @for (bullet of role.bullets[locale()]; track $index) {
+        <li>
+          @for (part of emphasize(bullet); track $index) {
+            @if (part.strong) {
+              <strong>{{ part.text }}</strong>
+            } @else {
+              <span>{{ part.text }}</span>
+            }
+          }
+        </li>
+      }
+    </ul>
+    <ul class="xp__tech">
+      @for (tech of role.tech; track tech) {
+        <li><app-tech-badge [name]="tech" /></li>
+      }
+    </ul>
+    @if (caseSlug) {
+      <a class="link-more xp__case" [routerLink]="'/work/' + caseSlug">
+        {{ t().experience.howIBuilt }} <app-icon name="chevron-right" />
+      </a>
+    }
+  </div>
+</ng-template>
