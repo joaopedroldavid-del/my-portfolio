@@ -1,40 +1,83 @@
-<section class="ct tile-dark" id="contact">
+<section class="ct tile-dark" id="contact" tabindex="-1">
+  <app-code-backdrop />
+
   <div class="ct__grid">
-    <h2 class="ct__heading" appReveal>{{ t().contact.heading }}</h2>
+    <div appReveal>
+      <div class="ct__person">
+        <img src="/img/portrait.webp" alt="" width="933" height="1105" loading="lazy" />
+        <div>
+          <p class="ct__name">João Pedro Lourenço David</p>
+          <p class="ct__role">{{ t().hero.role }}</p>
+        </div>
+      </div>
 
-    <div class="ct__body" appReveal [appRevealDelay]="80">
-      <p class="ct__lead">{{ t().contact.lead }}</p>
+      <app-section-heading
+        [label]="t().contact.label"
+        [heading]="t().contact.heading"
+        [accent]="t().contact.headingAccent"
+      />
 
-      <ul class="ct__links">
-        <li>
-          <a href="#"
-             class="btn btn--secondary"
-             (click)="$event.preventDefault(); copyToClipboard(contact.email)"
-             [title]="'Copiar: ' + contact.email"
-             role="button"
-             [attr.aria-label]="justCopied() ? t().contact.emailLabel + ' (copiado!)' : 'Copiar: ' + contact.email">
-            <span aria-live="polite" aria-atomic="true">
-              {{ justCopied() ? 'Copiado!' : t().contact.emailLabel }}
-            </span>
-            <span aria-hidden="true">{{ justCopied() ? '✓' : '' }}</span>
-          </a>
-        </li>
-        <li>
-          <a class="btn btn--secondary arrow-external" [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
-            {{ t().contact.linkedinLabel }}
-          </a>
-        </li>
-        <li>
-          <a class="btn btn--secondary arrow-external" [href]="contact.github" target="_blank" rel="noopener noreferrer">
-            {{ t().contact.githubLabel }}
-          </a>
-        </li>
-        <li>
-          <a class="btn btn--secondary arrow-download" [href]="resumeHref()" download>
-            {{ t().contact.resumeLabel }}
-          </a>
-        </li>
+      <ul class="ct__facts">
+        <li><app-icon name="chat" /> {{ t().contact.lead }}</li>
+        <li><app-icon name="pin" /> {{ t().hero.location }} · {{ t().contact.timezone }}</li>
       </ul>
     </div>
+
+    <ul class="ct__links" appReveal [appRevealDelay]="100">
+      <li class="ct__email">
+        <a class="ct__link" [href]="'mailto:' + contact.email">
+          <app-icon name="mail" />
+          <span class="ct__label">{{ t().contact.emailLabel }}</span>
+          <span class="ct__value">
+            @for (part of emailParts; track part) {
+              <span>{{ part }}</span
+              ><wbr />
+            }
+          </span>
+        </a>
+        <button type="button" class="ct__copy" (click)="copyEmail()">
+          {{ copied() ? t().contact.emailCopied : t().contact.copyEmail }}
+        </button>
+        <span class="visually-hidden" aria-live="polite">{{
+          copied() ? t().contact.emailCopied : ''
+        }}</span>
+      </li>
+      <li>
+        <a class="ct__link" [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
+          <app-icon name="linkedin" />
+          <span class="ct__label">{{ t().contact.linkedinLabel }}</span>
+          <span class="ct__value">
+            @for (part of linkedinParts; track part) {
+              <span>{{ part }}</span
+              ><wbr />
+            }
+          </span>
+          <span class="visually-hidden">{{ t().a11y.newTab }}</span>
+          <app-icon class="ct__arrow" name="arrow-up-right" />
+        </a>
+      </li>
+      <li>
+        <a class="ct__link" [href]="contact.github" target="_blank" rel="noopener noreferrer">
+          <app-icon name="github" />
+          <span class="ct__label">{{ t().contact.githubLabel }}</span>
+          <span class="ct__value">
+            @for (part of githubParts; track part) {
+              <span>{{ part }}</span
+              ><wbr />
+            }
+          </span>
+          <span class="visually-hidden">{{ t().a11y.newTab }}</span>
+          <app-icon class="ct__arrow" name="arrow-up-right" />
+        </a>
+      </li>
+      <li>
+        <a class="ct__link" [href]="resumeHref" download>
+          <app-icon name="file" />
+          <span class="ct__label">{{ t().contact.resumeLabel }}</span>
+          <span class="ct__value">{{ t().hero.ctaResume }}</span>
+          <app-icon class="ct__arrow" name="download" />
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
