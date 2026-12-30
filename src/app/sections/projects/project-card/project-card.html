@@ -1,0 +1,29 @@
+<article>
+  <div class="cover">
+    @if (project().desktopScreens?.[0]; as screen) {
+      <img [src]="screen.src" [alt]="screen.alt[locale()]" loading="lazy" />
+    } @else if (project().example; as example) {
+      <app-api-example [example]="example" />
+    }
+  </div>
+
+  <div class="body">
+    <div class="title">
+      <app-brand-mark class="logo" [mark]="project().mark" />
+      <h3>{{ project().name }}</h3>
+    </div>
+    <p class="description">{{ project().description[locale()] }}</p>
+    <ul class="tech">
+      @for (tech of project().tech; track tech) {
+        <li><app-tech-badge [name]="tech" /></li>
+      }
+    </ul>
+    <div class="actions">
+      <a class="link-more" [routerLink]="'/work/' + project().id">
+        {{ t().projects.readCase }}<span class="visually-hidden">: {{ project().name }}</span>
+        <app-icon name="chevron-right" />
+      </a>
+      <ng-content />
+    </div>
+  </div>
+</article>
