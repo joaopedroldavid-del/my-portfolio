@@ -1,0 +1,25 @@
+<section class="nb" id="numbers" tabindex="-1">
+  <div class="nb__inner">
+    <app-section-heading
+      appReveal
+      [label]="t().numbers.label"
+      [heading]="t().numbers.heading"
+      [accent]="t().numbers.headingAccent"
+    />
+
+    <ul class="nb__list">
+      @for (metric of metrics; track metric.id) {
+        <li appReveal [appRevealDelay]="$index * 100">
+          <p class="nb__top">
+            <app-icon [name]="metric.icon" />
+            <span class="nb__tag">{{ metric.tag[locale()] }}</span>
+          </p>
+          <p class="nb__value">
+            <app-count-up [value]="metric.value" /><span>{{ metric.suffix }}</span>
+          </p>
+          <p class="nb__label">{{ metric.label[locale()] }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
